@@ -624,7 +624,6 @@ describe('readAntigravityUsage isolated probe home environment and token write-b
       region: 'us',
       user_tier: 'gcp-ge-standard-tier',
       tier_display_name: 'Gemini Enterprise Standard',
-      license_type: 1,
     })
     const refreshedUnified = JSON.stringify({
       token: {
@@ -640,7 +639,6 @@ describe('readAntigravityUsage isolated probe home environment and token write-b
       region: 'us',
       user_tier: 'gcp-ge-standard-tier',
       tier_display_name: 'Gemini Enterprise Standard',
-      license_type: 1,
     })
     const cliSettings = JSON.stringify({ gcp: { project: 'my-ge-project', location: 'us' } })
     const geminiSettings = JSON.stringify({ selectedAuthType: 'oauth-business' })
@@ -1144,7 +1142,7 @@ describe('Antigravity tier classification and Workspace Team plan support (#7264
     ['gdp-future-tier', 'personal', 'oauth-personal'],
 
     // Google Workspace (Team Standard/Premium, Ultra for Business, Workspace editions,
-    // Gemini Business, PAYG, unlicensed Starter Quota, and tolerant prefix fallbacks)
+    // Gemini Business, PAYG, Starter Quota, and tolerant prefix fallbacks)
     ['ws-gemini-teams-standard-tier', 'workspace', 'oauth-personal'],
     ['ws-gemini-teams-premium-tier', 'workspace', 'oauth-personal'],
     ['ws-ai-ultra-business-tier', 'workspace', 'oauth-personal'],

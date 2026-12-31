@@ -1,7 +1,7 @@
 import type { MarkBodyProps } from './index'
 
 // DeepAgents mark: https://github.com/langchain-ai/deepagents/blob/main/.github/images/logo-light.svg
-// (MIT), Copyright (c) LangChain, Inc.
+// Copyright (c) LangChain, Inc.
 const FOLD =
   'M73.7371 42.5435V21.8158H52.3481L52.3482 22.3079C63.4288 22.5936 72.4574 31.6684 73.3601 42.5435H73.7371Z'
 const PAGE =

@@ -3,7 +3,7 @@
 // `credentials.toml`.
 // Follows Magpie's Devin plugin,
 // https://github.com/magpie-community/plugins/blob/b35d4b3/packages/devin/index.mjs
-// Copyright (c) 2026 magpie-community contributors. MIT License.
+// Copyright (c) 2026 magpie-community contributors.
 
 import path from 'node:path'
 import type { PlanLimit } from '@shared/agent-host'

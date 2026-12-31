@@ -2,7 +2,7 @@
 // user's credit balance and the current plan's period, with the account token Cline keeps in its
 // provider settings. The balance endpoint follows Magpie,
 // https://github.com/yetone/magpie/blob/3b643f3/internal/provider/cline_usage.go
-// Copyright (c) 2026 yetone. MIT License.
+// Copyright (c) 2026 yetone.
 
 import { createHash } from 'node:crypto'
 import path from 'node:path'

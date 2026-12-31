@@ -1,5 +1,5 @@
 // What Muse waits for the user to allow: a request its assistant wants to make to the outside.
-// The rules follow mused 0.2.2 (MIT, Copyright (c) 2026 yodeput),
+// The rules follow mused 0.2.2 (Copyright (c) 2026 yodeput),
 // https://github.com/yodeput/mused/blob/v0.2.2/crates/mused-acp/src/streaming.rs
 
 import { list, record, text, type ExternalAsk, type ExternalAskOption, type Json } from '../types'

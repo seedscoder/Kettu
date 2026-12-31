@@ -116,8 +116,6 @@ export interface PublishListingText {
   examples?: string[]
   /** An https address. */
   homepage?: string
-  /** An SPDX identifier, such as MIT. */
-  license?: string
   /** Every screenshot to show, in order; hosts before 0.1.105 show the folder's own instead. */
   screenshots?: PublishScreenshot[]
 }
@@ -129,9 +127,6 @@ export type PublishScreenshot = { path: string } | { type: MarketIconType; data:
 export const LISTING_SCREENSHOTS = { max: 8, bytes: 2 * 1024 * 1024 } as const
 /** How many example requests a listing may give in one language. */
 export const LISTING_EXAMPLES_MAX = 6
-/** An SPDX license identifier or expression, as the publish page takes one. */
-export const LICENSE_ID =
-  /^[A-Za-z0-9][A-Za-z0-9.+:-]{0,63}(?: (?:AND|OR|WITH) [A-Za-z0-9][A-Za-z0-9.+:-]{0,63}){0,3}$/
 
 /** A screenshot the service keeps with a listing, fetched as its icon is. */
 export type ListingScreenshot = MarketIcon
@@ -186,7 +181,7 @@ export interface GithubSource {
 
 /** A listing's field that can follow its repository, such as `locales.zh-CN.description`. */
 export const PIN_PATH =
-  /^(?:name|description|readme|examples|category|tags|homepage|license|screenshots|locales\.[A-Za-z0-9-]{2,35}\.(?:name|description|examples|readme))$/
+  /^(?:name|description|readme|examples|category|tags|homepage|screenshots|locales\.[A-Za-z0-9-]{2,35}\.(?:name|description|examples|readme))$/
 
 /** What a version was read from on GitHub; a private repository's name only its publisher gets. */
 export interface VersionSource {
@@ -275,7 +270,6 @@ export interface PublishManifest {
   locales?: Record<string, { name?: string; description?: string; readme?: string }>
   examples?: Record<string, string[]>
   homepage?: string
-  license?: string
   repository?: string
   /** Screenshot paths in the version's files, in the order shown. */
   screenshots?: string[]
@@ -385,7 +379,6 @@ export interface MineListing {
   examples?: string[]
   categories?: string[]
   homepage?: string | null
-  license?: string | null
   source?: ListingSource | null
   screenshots?: ListingScreenshot[]
   /**
@@ -563,8 +556,6 @@ export interface MarketListing {
   mine: boolean
   /** An https address; none from a service that stores none. */
   homepage?: string | null
-  /** An SPDX identifier. */
-  license?: string | null
   /** Where its source code is; absent for a private repository. */
   source?: { url?: string; repository?: string } | null
   /** Screenshots in order, fetched like icons. */
@@ -634,7 +625,6 @@ export interface ListingChange {
   language?: string
   examples?: string[]
   homepage?: string | null
-  license?: string | null
   /** Screenshots already uploaded, by SHA-256, in the order shown; one left out is removed. */
   screenshots?: string[]
 }
@@ -898,10 +888,9 @@ export interface PublishDraftEdits {
   fixes?: string[] | null
   version?: string | null
   visibility: PublishVisibility | null
-  /** Example requests in the original language, the homepage and the license; null untouched. */
+  /** Example requests in the original language and the homepage; null untouched. */
   examples?: string[] | null
   homepage?: string | null
-  license?: string | null
   /**
    * On a new version of a listing, what was changed and is not on the listing yet: the page saves
    * a listing's text to it at once, and takes each change out here when that worked. Absent from
@@ -920,7 +909,6 @@ export interface UnsavedListing {
   examples?: string[]
   /** Null takes it off the listing. */
   homepage?: string | null
-  license?: string | null
   /** The name and one line in languages other than the original. */
   locales?: Record<string, { name: string; description: string }>
   /** The README in languages other than the original. */
@@ -1058,8 +1046,6 @@ export function parseDraftEdits(value: unknown): PublishDraftEdits | null {
       : null
   const homepageIn = (item: unknown): string | null =>
     typeof item === 'string' && /^https:\/\/\S+$/.test(item) && item.length <= 2048 ? item : null
-  const licenseIn = (item: unknown): string | null =>
-    typeof item === 'string' && LICENSE_ID.test(item) ? item : null
   const unsavedIn = (item: object): UnsavedListing => {
     const u = item as Record<string, unknown>
     const out: UnsavedListing = {}
@@ -1069,7 +1055,6 @@ export function parseDraftEdits(value: unknown): PublishDraftEdits | null {
     const picked = categoriesIn(u.categories)
     const examples = examplesIn(u.examples)
     const homepage = homepageIn(u.homepage)
-    const license = licenseIn(u.license)
     const locales = localesIn(u.locales)
     const readmes: Record<string, string> = {}
     if (typeof u.readmes === 'object' && u.readmes !== null && !Array.isArray(u.readmes)) {
@@ -1084,7 +1069,6 @@ export function parseDraftEdits(value: unknown): PublishDraftEdits | null {
     if (picked) out.categories = picked
     if (examples) out.examples = examples
     if (homepage !== null || u.homepage === null) out.homepage = homepage
-    if (license !== null || u.license === null) out.license = license
     if (Object.keys(locales).length > 0) out.locales = locales
     if (Object.keys(readmes).length > 0) out.readmes = readmes
     return out
@@ -1105,7 +1089,6 @@ export function parseDraftEdits(value: unknown): PublishDraftEdits | null {
     visibility,
     examples: examplesIn(o.examples),
     homepage: homepageIn(o.homepage),
-    license: licenseIn(o.license),
     ...(typeof o.unsaved === 'object' && o.unsaved !== null && !Array.isArray(o.unsaved)
       ? { unsaved: unsavedIn(o.unsaved) }
       : {}),

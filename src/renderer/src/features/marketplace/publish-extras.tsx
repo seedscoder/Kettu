@@ -1,16 +1,15 @@
-// The parts of a draft beyond its name and one line: the category, the license and the website
+// The parts of a draft beyond its name and one line: the category and the website
 // among its facts, the sentences to try, and what can still be added.
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { linkText } from '@shared/listing-links'
 import { CATEGORIES } from '@shared/market-categories'
-import { LICENSE_ID, LISTING_EXAMPLES_MAX } from '@shared/market-publish'
-import { DropdownMenuSeparator } from '@renderer/components/ui/dropdown-menu'
+import { LISTING_EXAMPLES_MAX } from '@shared/market-publish'
 import { cn } from '@renderer/lib/utils'
 import { MarketButton, MarketChoice, MarketPick, Shelf } from './market-ui'
 import { InPlace, type PublishMode } from './publish-page'
-import { LICENSES, licenseName, useCategoryName } from './publish-words'
+import { useCategoryName } from './publish-words'
 
 /** Where people find it: one of Kettu's categories, or two where the service keeps two. */
 export function CategoryPick({
@@ -106,83 +105,6 @@ function FactField({
       />
       {bad && <small role="alert">{invalidText}</small>}
     </span>
-  )
-}
-
-/** What others may do with it; it stands out until one is picked. */
-export function LicensePick({
-  value,
-  needed,
-  open,
-  onOpenChange,
-  onChange,
-}: {
-  value: string | null
-  /** Whether it cannot be published without one. */
-  needed: boolean
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  onChange: (next: string | null) => void
-}) {
-  const { t } = useTranslation('marketplace')
-  const [writing, setWriting] = useState(false)
-  if (writing) {
-    return (
-      <FactField
-        label={t('market.facts.license')}
-        value={value ?? ''}
-        placeholder="GPL-3.0-only"
-        valid={(text) => LICENSE_ID.test(text)}
-        invalidText={t('publishPage.links.badLicense')}
-        onDone={(next) => {
-          setWriting(false)
-          if (next !== null) onChange(next === '' ? null : next)
-        }}
-      />
-    )
-  }
-  const own = value !== null && !LICENSES.some((each) => each.id === value)
-  return (
-    <MarketPick
-      className={cn((value !== null || !needed) && 'mkt-fact-pick')}
-      label={value !== null ? licenseName(value) : t('market.publish.license')}
-      menuLabel={t('market.facts.license')}
-      open={open}
-      onOpenChange={onOpenChange}
-    >
-      {(close) => (
-        <>
-          {(own ? [...LICENSES, { id: value, name: value }] : LICENSES).map((each) => (
-            <MarketChoice
-              key={each.id}
-              on={each.id === value}
-              label={each.name}
-              onSelect={() => {
-                close()
-                onChange(each.id)
-              }}
-            />
-          ))}
-          <DropdownMenuSeparator />
-          <MarketChoice
-            label={t('market.draft.otherLicense')}
-            onSelect={() => {
-              close()
-              setWriting(true)
-            }}
-          />
-          {value !== null && !needed && (
-            <MarketChoice
-              label={t('market.draft.noLicense')}
-              onSelect={() => {
-                close()
-                onChange(null)
-              }}
-            />
-          )}
-        </>
-      )}
-    </MarketPick>
   )
 }
 

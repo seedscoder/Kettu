@@ -1,5 +1,5 @@
-// File-type icons from Material Icon Theme (MIT,
-// https://github.com/material-extensions/vscode-material-icon-theme), resolved the way VS Code
+// File-type icons from Material Icon Theme
+// (https://github.com/material-extensions/vscode-material-icon-theme), resolved the way VS Code
 // resolves a file icon theme: file names, then extensions longest first, then the default.
 // Extends the built-in map with conflict-free MATLAB extensions and context-aware `.m`
 // disambiguation (MATLAB vs Objective-C vs neutral generic file icon).

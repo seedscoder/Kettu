@@ -901,14 +901,13 @@ describe('runMarketCall', () => {
     mine: false,
   }
 
-  it('reads a listing’s own language, examples, links, license, screenshots and categories', async () => {
+  it('reads a listing’s own language, examples, links, screenshots and categories', async () => {
     const shot = `/api/v1/marketplace/listings/abcdefgh23/screenshots/${'b'.repeat(64)}`
     const raw = {
       ...PUBLIC,
       language: 'en',
       examples: ['Summarize my notes', 7, ''],
       homepage: 'https://example.com',
-      license: 'MIT',
       categories: ['dev', 'dev', 3, 'data', 'more'],
       source: { url: 'javascript:alert(1)', repository: 'o/r' },
       screenshots: [
@@ -925,7 +924,6 @@ describe('runMarketCall', () => {
       language: 'en',
       examples: ['Summarize my notes'],
       homepage: 'https://example.com',
-      license: 'MIT',
       categories: ['dev', 'data'],
       source: { repository: 'o/r' },
       screenshots: [{ url: shot, sha256: 'b'.repeat(64), type: 'image/png' }],

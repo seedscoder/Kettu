@@ -3593,7 +3593,6 @@ export interface PluginManifest {
   }
   homepage?: string
   repository?: string
-  license?: string
   keywords?: string[]
   /** 可选插件目录分类。 */
   category?: PluginCategory

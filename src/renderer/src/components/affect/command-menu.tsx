@@ -1,4 +1,3 @@
-// affectUI Pro - licensed under https://www.affectui.com/license, not under this project's open-source license. Don't copy it out of this project.
 "use client";
 
 import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactElement, type ReactNode, type SyntheticEvent } from "react";
@@ -115,7 +114,7 @@ const SparkTile = () => (
   </svg>
 );
 
-/* Brand marks – Simple Icons (CC0) and the products' own colors */
+/* Brand marks – Simple Icons and the products' own colors */
 /** Unique ids for gradients, so several logos on one page don't clash */
 const useSvgId = () => "lg" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
 

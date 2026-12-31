@@ -13,7 +13,7 @@ import { NeedsKettuNotice, PreviewButton, UpdateKettu } from './listed-parts'
 import { useListedItem } from './use-listed-item'
 import type { ListedPageProps } from './listed-page'
 import { ReadmeShelf, ShotsShelf } from './market-item-parts'
-import { licenseFact, sourceFact, updatedFact, versionFact, websiteFact } from './market-facts'
+import { sourceFact, updatedFact, versionFact, websiteFact } from './market-facts'
 import { listingLinks } from './item-page-facts'
 import { listingMaker } from './makers'
 import { itemKey, updateFor } from './model'
@@ -111,7 +111,6 @@ function ListedServer(props: Props) {
         facts: [
           versionFact(t, kept?.version ?? listing.version),
           updatedFact(t, listing.updatedAt),
-          licenseFact(t, listing.license),
           sourceFact(t, links.repository),
           websiteFact(t, links.homepage),
         ],

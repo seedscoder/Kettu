@@ -55,7 +55,7 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
-    // The Claude Agent SDK's license grants no right to ship it, so Kettu installs it on first use
+    // Kettu installs the Claude Agent SDK on first use
     // and loads it from there with its own types; an import would bundle it or need it installed.
     files: ['**/*.{ts,tsx,mts,mjs}'],
     rules: {

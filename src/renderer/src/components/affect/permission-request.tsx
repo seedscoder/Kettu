@@ -1,4 +1,3 @@
-// affectUI Pro - licensed under https://www.affectui.com/license, not under this project's open-source license. Don't copy it out of this project.
 "use client";
 
 import {
@@ -171,7 +170,7 @@ const RISK: Record<PermissionRisk, string> = {
 
 /* ---------- Icons ---------- */
 
-/* Risk, check, cross and quote: Hugeicons Free (MIT, © Hugeicons, hugeicons.com) – rounded 1.5px strokes */
+/* Risk, check, cross and quote: Hugeicons Free (© Hugeicons, hugeicons.com) – rounded 1.5px strokes */
 const RiskyIcon = () => (
   <svg
     width="12"

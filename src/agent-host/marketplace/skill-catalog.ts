@@ -1,6 +1,6 @@
 // The GitHub repositories the skills catalog reads, as the app ships them, and how one repository's
 // tarball or file tree becomes its skills: each SKILL.md under the folders it lists, named by its frontmatter,
-// with its license and the tools it lets the agent use without asking.
+// with the tools it lets the agent use without asking.
 
 import {
   SKILL_NAME,
@@ -42,8 +42,6 @@ export interface SkillRepositorySpec {
   read: readonly string[]
   /** Folders under those to leave out, the same way, and every skill in them. */
   skip?: readonly string[]
-  /** What the repository says its license is, when it holds no license file. */
-  license?: string
   /**
    * Read from the repository's file tree instead of its archive, for one that holds a few skills
    * beside a large project: the catalog takes each SKILL.md, and the rest of a skill's folder is
@@ -68,10 +66,7 @@ export const SKILL_REPOSITORIES: readonly SkillRepositorySpec[] = [
   repo('openai/skills', 'OpenAI', 'official', 'development', ['skills/.curated'], {
     skip: ['skills/.curated/figma*'],
   }),
-  // Its README and frontmatter say MIT; it has no license file.
-  repo('vercel-labs/agent-skills', 'Vercel Labs', 'official', 'frontend', ['skills'], {
-    license: 'MIT',
-  }),
+  repo('vercel-labs/agent-skills', 'Vercel Labs', 'official', 'frontend', ['skills']),
   repo('emilkowalski/skills', 'Emil Kowalski', 'community', 'design', ['skills']),
   repo('cloudflare/skills', 'Cloudflare', 'official', 'cloud', ['skills']),
   repo('supabase/agent-skills', 'Supabase', 'official', 'backend', ['skills']),
@@ -159,7 +154,7 @@ function repo(
   trust: SkillTrust,
   category: SkillCategory,
   read: string[],
-  more: Partial<Pick<SkillRepositorySpec, 'branch' | 'skip' | 'license' | 'byFolder'>> = {},
+  more: Partial<Pick<SkillRepositorySpec, 'branch' | 'skip' | 'byFolder'>> = {},
 ): SkillRepositorySpec {
   const [owner, name] = id.split('/') as [string, string]
   return { owner, repo: name, branch: 'main', publisher, trust, category, read, ...more }
@@ -235,7 +230,6 @@ export const repositoryUrl = (spec: SkillRepositorySpec): string =>
 export const SKILL_FILE = 'SKILL.md'
 export const SKILL_MD_BYTES = 256 * 1024
 const DESCRIPTION_CHARS = 1024
-const LICENSE_CHARS = 100
 const TOOLS = 64
 const TOOL_CHARS = 200
 
@@ -245,7 +239,6 @@ export interface CatalogEntry {
   description: string
   /** Its folder in the repository. */
   path: string
-  license: string | null
   allowedTools: string[]
   /** The limit its folder is over: it is listed, but cannot be installed. */
   over?: OverLimit
@@ -377,67 +370,6 @@ function splitTools(line: string): string[] {
   return out
 }
 
-const LICENSE_FILE = /^(licen[cs]e|copying)(\.(txt|md))?$/i
-
-/** The SPDX id of a well-known license's text; null for any other. */
-export function licenseOfText(text: string): string | null {
-  const head = text.slice(0, 4096)
-  if (/Apache License,?\s+Version 2\.0/i.test(head)) return 'Apache-2.0'
-  if (/Attribution-ShareAlike 4\.0 International/i.test(head)) return 'CC-BY-SA-4.0'
-  if (/Attribution 4\.0 International/i.test(head)) return 'CC-BY-4.0'
-  if (/Mozilla Public License,?\s+(Version|v\.?)\s*2\.0/i.test(head)) return 'MPL-2.0'
-  // The notice says which versions apply; the license's own text, alone, does not.
-  const grant =
-    /GNU General Public License as published by\s+the Free Software Foundation[;,] either version ([23]) of the License,? or\s+\(at your option\) any later version/i.exec(
-      head,
-    )
-  if (grant) return `GPL-${grant[1]}.0-or-later`
-  const gpl = /GNU General Public License\s+Version ([23]),/i.exec(head)
-  if (gpl) return `GPL-${gpl[1]}.0`
-  if (/\bMIT License\b|Permission is hereby granted, free of charge/i.test(head)) return 'MIT'
-  if (/\bISC License\b/i.test(head)) return 'ISC'
-  if (/This is free and unencumbered software released into the public domain/i.test(head)) {
-    return 'Unlicense'
-  }
-  if (/Redistribution and use in source and binary forms/i.test(head)) {
-    return /Neither the name/i.test(head) ? 'BSD-3-Clause' : 'BSD-2-Clause'
-  }
-  return null
-}
-
-/** The license file at the top of a folder's files, by their paths inside it. */
-function licenseFile(files: readonly Pick<TarFile, 'path' | 'data'>[]): string | null {
-  const file = files.find((item) => !item.path.includes('/') && LICENSE_FILE.test(item.path))
-  if (!file) return null
-  return licenseOfText(file.data.subarray(0, 4096).toString('utf8')) ?? file.path
-}
-
-/** A repository's license: its license file's, else what the list says it is. */
-export function repositoryLicense(tarball: Tarball, spec: SkillRepositorySpec): string | null {
-  return licenseFile(tarball.files) ?? spec.license ?? null
-}
-
-/**
- * A skill's license: what its SKILL.md says, unless that points at a license file in its folder,
- * then that file's; else the repository's.
- */
-export function skillLicense(
-  text: string,
-  files: readonly Pick<TarFile, 'path' | 'data'>[],
-  repository: string | null,
-): string | null {
-  const said = (frontmatter(text).license ?? '').replace(/\s+/g, ' ').trim()
-  const file = licenseFile(files)
-  const named = files.some(
-    (item) =>
-      !item.path.includes('/') &&
-      LICENSE_FILE.test(item.path) &&
-      said.toLowerCase().includes(item.path.toLowerCase()),
-  )
-  if (said !== '' && !named) return said.slice(0, LICENSE_CHARS)
-  return file ?? repository
-}
-
 /** A skill of a repository, with its files by their paths in its folder. */
 export interface RepositorySkill {
   entry: CatalogEntry
@@ -472,7 +404,6 @@ export type NamesBefore = ReadonlyMap<string, string>
  */
 function namedSkills(
   found: readonly FoundSkill[],
-  repository: string | null,
   spec: SkillRepositorySpec,
   before: NamesBefore,
 ): RepositorySkills {
@@ -530,7 +461,6 @@ function namedSkills(
       name,
       description,
       path: dir,
-      license: skillLicense(text, files, repository),
       allowedTools: allowedTools(text),
       ...(over && { over }),
       ...(size && { size }),
@@ -540,8 +470,7 @@ function namedSkills(
   return { skills, left }
 }
 
-/** Whether the catalog shows a skill by the file: its SKILL.md and the license files beside it. */
-export const isShownFile = (file: string): boolean => file === SKILL_FILE || LICENSE_FILE.test(file)
+export const isShownFile = (file: string): boolean => file === SKILL_FILE
 
 /** Those files of a skill, which are held in memory however large the skill may be. */
 function shownFiles<F extends { path: string }>(
@@ -576,7 +505,7 @@ export function repositorySkills(
       left.push({ path: dir, reason: logText(error) })
     }
   }
-  const named = namedSkills(found, repositoryLicense(tarball, spec), spec, before)
+  const named = namedSkills(found, spec, before)
   return { skills: named.skills, left: [...left, ...named.left] }
 }
 
@@ -594,8 +523,7 @@ export function treeFolder(
 }
 
 /**
- * As `repositorySkills`, from a repository's file tree: `read` is asked once, for each SKILL.md and
- * the license files beside them and at the repository's top. A read that fails fails them all.
+ * Reads every SKILL.md in one batch. A failed read fails the batch.
  */
 export async function treeSkills(
   tree: RepositoryTree,
@@ -616,19 +544,17 @@ export async function treeSkills(
       left.push({ path: dir, reason: logText(error) })
     }
   }
-  const top = tree.files.filter((file) => LICENSE_FILE.test(file.path)).slice(0, 1)
   const inRepository = ({ dir, first }: (typeof folders)[number]) =>
     first.map((file) => ({ ...file, path: dir === '' ? file.path : `${dir}/${file.path}` }))
-  const data = await read([...top, ...folders.flatMap(inRepository)])
+  const data = await read(folders.flatMap(inRepository))
   const withData = (files: TreeFile[]): TarFile[] =>
     files.map(({ path, sha, mode }) => ({ path, mode, data: data.get(sha)! }))
-  const repository = licenseFile(withData(top)) ?? spec.license ?? null
   const found = folders.map(({ dir, files, first, over }) => ({
     dir,
     files: withData(first),
     size: { files: files.length, bytes: files.reduce((sum, file) => sum + file.size, 0) },
     ...(over ? { over } : first.length < files.length && { pending: files }),
   }))
-  const named = namedSkills(found, repository, spec, before)
+  const named = namedSkills(found, spec, before)
   return { skills: named.skills, left: [...left, ...named.left] }
 }

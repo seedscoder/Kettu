@@ -20,10 +20,9 @@ export interface PublishFlowEdits {
   text?: ListingText
   /** The categories picked, at most `LISTING_CATEGORIES_MAX`. */
   categories?: string[]
-  /** Example requests in the original language, the homepage and the license. */
+  /** Example requests in the original language and the homepage. */
   examples?: string[]
   homepage?: string | null
-  license?: string | null
   /** A first publish's screenshots, once the page changed the folder's own. */
   screenshots?: PublishScreenshot[]
   /** What of these an existing listing does not have yet. */

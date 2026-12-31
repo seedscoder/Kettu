@@ -1,6 +1,6 @@
 // An account at dots: the one conversation with the account's own dot, read and written through
 // the interface chatgpt.com's own pages use. It takes text only. The requests follow
-// terminal-openai-dot (MIT, Copyright (c) 2026 HanryYu),
+// terminal-openai-dot (Copyright (c) 2026 HanryYu),
 // https://github.com/HanryYu/terminal-openai-dot/blob/main/src/cloud-history.ts
 
 import { randomUUID } from 'node:crypto'

@@ -1179,7 +1179,6 @@
     "side": {
       "path": "Folder",
       "folder": "Copied from",
-      "license": "License",
       "agentsCallIt": "Agents call it"
     },
     "nameTaken": "You’ve already added a skill named {{name}}, from {{from}}. Remove it first: an agent keeps only one of two skills with the same name.",
@@ -3038,7 +3037,6 @@
         "authorPlaceholder": "Your name or handle",
         "versionLabel": "Version",
         "versionInvalid": "Use semantic versioning (e.g. 1.0.0).",
-        "licenseLabel": "License",
         "descriptionLabel": "Description",
         "descriptionPlaceholder": "Short summary of your theme",
         "formatLabel": "Package format",
@@ -3353,7 +3351,6 @@
         "installedOn": "Installed on",
         "size": "Size",
         "languages": "Languages",
-        "license": "License",
         "homepage": "Homepage",
         "feedback": "Feedback",
         "files": "{{size}} · {{count}} files",
@@ -4139,7 +4136,6 @@
     },
     "links": {
       "none": "Not set",
-      "badLicense": "Use an SPDX identifier, such as MIT",
       "badHomepage": "Use an https address"
     },
     "shots": {
@@ -4516,7 +4512,6 @@
       "steps": "Steps",
       "modes": "Modes",
       "bothModes": "Light and dark",
-      "license": "License",
       "characters": "Characters",
       "expressions": "Expressions",
       "installs": "Installs",
@@ -4988,8 +4983,6 @@
       "refused": "Refused",
       "edit": "Edit",
       "preview": "Preview",
-      "license": "Pick a license",
-      "licenseLine": "People need to know whether they may change it.",
       "clickToEdit": "Click a line to change it",
       "here": "On this computer",
       "fromGithub": "GitHub repository",
@@ -5214,8 +5207,6 @@
       "kindLine": "You can still add your own from GitHub or a file."
     },
     "draft": {
-      "otherLicense": "Another one…",
-      "noLicense": "No license",
       "addExample": "Add one",
       "exampleNth": "Sentence {{n}}",
       "canAdd": "You can add",

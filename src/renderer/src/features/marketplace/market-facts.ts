@@ -34,10 +34,6 @@ export function updatedFact(t: T, at: string | number | null | undefined): Marke
   }
 }
 
-export function licenseFact(t: T, license: string | null | undefined): MarketFact | null {
-  return license ? { label: t('market.facts.license'), value: license } : null
-}
-
 export function sourceFact(t: T, url: string | null | undefined): MarketFact | null {
   return url ? { label: t('market.facts.source'), value: repoLabel(url), href: url } : null
 }

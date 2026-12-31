@@ -29,7 +29,7 @@ import { ItemAlert, ItemBones, ItemFrame, ItemGone, ItemNotice, type ItemBack } 
 import { skillPrompts } from './item-page-model'
 import { ItemButton, ItemPage } from './market-item'
 import { ComputersShelf } from './market-item-parts'
-import { licenseFact, sourceFact } from './market-facts'
+import { sourceFact } from './market-facts'
 import { catalogMaker, KETTU_MAKER } from './makers'
 import { MarketButton, MarketStatus } from './market-ui'
 import { BUILTIN_SKILL_PREFIX, catalogSkill, itemKey, keptItemKey } from './model'
@@ -138,7 +138,6 @@ function ManagedSkillPage({ id, tab, back, gone }: PageProps & { gone?: GoneWord
               ? { label: t('market.facts.version'), value: version }
               : null
             : { label: t('market.facts.worksWith'), value: t('market.facts.allAgents') },
-          licenseFact(t, entry?.license),
           sourceFact(t, repository),
           local ? { label: t('skill.side.folder'), value: kept.origin } : null,
           local && kept.displayName

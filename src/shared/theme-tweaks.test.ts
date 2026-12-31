@@ -353,7 +353,6 @@ describe('buildMergedThemePackage (Save as theme)', () => {
         name: 'Ocean Slate',
         author: 'Tester',
         version: '1.0.0',
-        license: 'MIT',
         description: 'Tweaked from built-in Kettu',
       },
     })

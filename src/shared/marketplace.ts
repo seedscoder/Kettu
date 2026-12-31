@@ -391,9 +391,6 @@ export interface CatalogSkill {
   repository: string // https URL
   path: string // the skill's folder in the repository
   version: string | null // the commit the catalog was read at
-  // Its SKILL.md's own words, an SPDX id read from a license file, or the name of a file that
-  // holds terms Kettu does not know; null when nothing says. Absent from older hosts.
-  license?: string | null
   allowedTools?: string[] // its `allowed-tools`, used without asking; absent from older hosts
   blocked?: string // why the host cannot install it, in the user's language; absent when it can
   size?: SkillSize // only of one the host reads file by file, which may be large
@@ -592,7 +589,6 @@ export interface LocalSkillPreview {
   /** No name could be made for it, so the import has to bring one as `newName`. */
   needsName?: boolean
   description: string
-  license: string | null
   allowedTools: string[]
   skillMd: string
   files: SkillFileEntry[]

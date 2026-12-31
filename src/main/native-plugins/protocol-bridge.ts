@@ -65,7 +65,6 @@ export function createProtocolBridgeManifestEntry(
     },
     minProtocolVersion: 1,
     maxProtocolVersion: 1,
-    license: 'AGPL-3.0',
     locales: {
       en: { title: 'Protocol converter', summary: SUMMARY_EN, description: DESCRIPTION_EN },
       'zh-CN': { title: '协议转换组件', summary: SUMMARY_ZH, description: DESCRIPTION_ZH },

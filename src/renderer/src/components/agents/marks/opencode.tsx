@@ -1,6 +1,6 @@
 import type { MarkBodyProps } from './index'
 
-// OpenCode mark: sst/opencode packages/identity, https://github.com/sst/opencode (MIT), Copyright (c) SST.
+// OpenCode mark: sst/opencode packages/identity, https://github.com/sst/opencode, Copyright (c) SST.
 const OPENCODE_FRAME = 'M384 416H128V96H384V416ZM320 160H192V352H320V160Z'
 const OPENCODE_FILL = 'M320 224V352H192V224H320Z'
 

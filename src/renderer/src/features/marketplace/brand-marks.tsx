@@ -14,7 +14,7 @@ export interface Mark {
   paths: { d: string; fill?: string }[]
 }
 
-// Simple Icons, https://simpleicons.org (CC0-1.0); Figma in its own colors, as Integrations has it.
+// Simple Icons, https://simpleicons.org; Figma in its own colors, as Integrations has it.
 const MARKS = {
   cloudflare: {
     ink: 'var(--brand-cloudflare)',

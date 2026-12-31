@@ -215,7 +215,7 @@ export interface TerminalsApi {
 /** Fallback grid size when a terminal starts without a measured viewport. */
 export const DEFAULT_TERMINAL_SIZE = { cols: 100, rows: 24 } as const
 
-/** Flow control constants, from VS Code's pty host (MIT). */
+/** Flow control constants, from VS Code's pty host. */
 export const TERMINAL_FLOW = {
   ackChars: 5_000,
   highWatermark: 100_000,

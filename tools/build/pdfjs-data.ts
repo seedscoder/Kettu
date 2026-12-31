@@ -14,9 +14,9 @@ export const PDFJS_DATA_DIR = 'assets/pdfjs/'
 
 /** What the viewer needs from each folder of the package, and under which folder it is served. */
 const FOLDERS: { from: string; to: string; keep: RegExp }[] = [
-  { from: 'cmaps', to: 'cmaps', keep: /\.bcmap$|^LICENSE$/ },
-  { from: 'standard_fonts', to: 'standard_fonts', keep: /\.(?:pfb|ttf)$|^LICENSE/ },
-  { from: 'wasm', to: '', keep: /_nowasm_fallback\.js$|^LICENSE_(?:JBIG2|OPENJPEG)$/ },
+  { from: 'cmaps', to: 'cmaps', keep: /\.bcmap$/ },
+  { from: 'standard_fonts', to: 'standard_fonts', keep: /\.(?:pfb|ttf)$/ },
+  { from: 'wasm', to: '', keep: /_nowasm_fallback\.js$/ },
 ]
 
 const TYPES: Record<string, string> = {

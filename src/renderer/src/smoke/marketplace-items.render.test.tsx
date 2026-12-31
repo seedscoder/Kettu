@@ -41,7 +41,6 @@ const SKILL: CatalogSkill = {
   repository: 'https://github.com/example/skills',
   path: 'frontend-design',
   version: '3f2a1c9e',
-  license: 'Apache-2.0',
   allowedTools: [],
 }
 

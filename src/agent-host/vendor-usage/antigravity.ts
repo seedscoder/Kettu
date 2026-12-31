@@ -56,7 +56,7 @@ export const ANTIGRAVITY_TIER_CATEGORIES: Readonly<Record<string, AntigravityTie
   'legacy-tier': 'personal',
 
   // Google Workspace (Gemini for business Team plans, Ultra for Business, Workspace editions,
-  // Gemini Business, Workspace Pay-As-You-Go, and unlicensed Workspace Starter Quota)
+  // Gemini Business, Workspace Pay-As-You-Go, and Workspace Starter Quota)
   'ws-gemini-teams-standard-tier': 'workspace',
   'ws-gemini-teams-premium-tier': 'workspace',
   'ws-ai-ultra-business-tier': 'workspace',

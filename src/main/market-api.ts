@@ -21,7 +21,6 @@ import {
   DIRECTORY_CURSOR,
   HANDLE,
   CATEGORY_SLUG,
-  LICENSE_ID,
   LISTING_CATEGORIES_MAX,
   LISTING_ID,
   LISTING_NOTES_CHARS,
@@ -400,10 +399,6 @@ function parseMineListingText(fields: Record<string, unknown>): Partial<MineList
     return url !== null && /^https:\/\/[^\s]+$/.test(url) && url.length <= 2048 ? url : null
   }
   if ('homepage' in fields) out.homepage = https(fields.homepage)
-  if ('license' in fields) {
-    const license = text(fields.license)
-    out.license = license !== null && LICENSE_ID.test(license) ? license : null
-  }
   if ('source' in fields) {
     const source = record(fields.source)
     out.source = source
@@ -647,12 +642,11 @@ function httpsUrl(value: unknown): string | null {
 }
 
 /**
- * What a listing says of itself beyond its text: links, license, source, screenshots and
+ * What a listing says of itself beyond its text: links, source, screenshots and
  * categories.
  */
 function parseListingText(fields: Fields): Partial<MarketListing> {
   const homepage = httpsUrl(fields.homepage)
-  const license = nonEmpty(fields.license, 128)
   const source = record(fields.source)
   const sourceUrl = source ? httpsUrl(source.url) : null
   const repository = source ? nonEmpty(source.repository, 200) : null
@@ -673,7 +667,6 @@ function parseListingText(fields: Fields): Partial<MarketListing> {
     : []
   return {
     ...(homepage !== null ? { homepage } : {}),
-    ...(license !== null ? { license } : {}),
     ...(sourceUrl !== null || repository !== null
       ? {
           source: {

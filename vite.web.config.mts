@@ -19,7 +19,6 @@ import { mermaidCore } from './tools/build/mermaid-core'
 import { pdfjsData } from './tools/build/pdfjs-data'
 import { iconSet } from './tools/build/icon-set'
 import { themeIcons } from './tools/build/theme-icons'
-import { agentMarkNotice, standaloneThirdPartyNotices } from './tools/build/third-party-notices'
 import { artifactFileType } from './src/shared/artifact-files'
 import {
   SANDBOX_FRAME_PATHS,
@@ -106,8 +105,6 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       cn({ full: true, out: 'src/lib/cn-tables.ts', cwd: source('src/renderer') }),
-      // The daemon's package ships the web client too.
-      standaloneThirdPartyNotices(source('.'), [], [agentMarkNotice(source('.'))]),
       pageRuntime(source('src/shared/artifact-runtime/runtime.ts')),
       sandboxShim(source('src/renderer/src/web/sandbox-shim.ts')),
       pluginFrame(source('src/renderer/src/lib/plugin-frame/runtime.ts')),

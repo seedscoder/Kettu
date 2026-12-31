@@ -502,7 +502,6 @@ describe('Marketplace skill search by displayed title and multi-word query (#110
     repository: 'https://github.com/anthropics/skills',
     path: 'skills/canvas-design',
     version: 'abc1234',
-    license: 'MIT',
     allowedTools: [],
   }
 

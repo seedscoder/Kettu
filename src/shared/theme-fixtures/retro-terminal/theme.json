@@ -3,7 +3,6 @@
   "name": "Retro Terminal",
   "author": "Kettu",
   "version": "1.0.0",
-  "license": "MIT",
   "description": "Phosphor-green dark CRT terminal look with monospace typography and custom TextMate syntax.",
   "fonts": {
     "ui": "jetbrains-mono",

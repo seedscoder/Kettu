@@ -33,7 +33,7 @@
    涉及界面改动时，请同时检查浅色与深色主题，并在 PR 描述中附上对比截图。
 
 4. 将 Pull Request 的目标分支设为 **`dev`**（不要向 `main` 提 PR；`main` 仅用于 `dev → main` 正式发版晋升）。PR 标题请遵循英文 Conventional Commits 1.0.0（例如 `fix(sidebar): keep pinned group collapsed on restart`），因为仓库采用 Squash Merge，PR 标题会直接成为合并后的 commit 信息。
-5. **签署 CLA**：PR 的每位作者都必须先签署 [KettuAI 贡献者许可协议（CLA）](https://github.com/KettuAI/.github/blob/main/CLA.md) 才能合并。阅读后，在你的 PR 下评论这句完整的英文即可：`I have read the CLA Document and I hereby sign the CLA`。每个仓库签一次，协议更新版本后需要重签。
+5. **签署 CLA**：PR 的每位作者都必须先签署 [KettuAI CLA](https://github.com/KettuAI/.github/blob/main/CLA.md) 才能合并。阅读后，在你的 PR 下评论这句完整的英文即可：`I have read the CLA Document and I hereby sign the CLA`。每个仓库签一次，协议更新版本后需要重签。
 6. **评审与合并**：来自 Fork 的 CI 需要维护者先放行。按[下文](#pr-如何评审)评审通过后，以 Squash Merge 合入 `dev`；之后推送的新提交会重新评审。
 
 ### PR 评审硬性要求（社区 PR 必填）
@@ -49,7 +49,7 @@
 2. **两份评审都同意**：每份评审都会通读整个改动，只有一个人批准不能合并。目前两份都由项目的自动评审完成，社区评审者加入后逐步由他们接手。请逐条修改或回复评审意见。
 3. **由谁决定合并**：
    - **涉及界面的改动**：还需要维护者（`@Amigoer`）对照前后对比图亲自审核。
-   - **涉及工作流、依赖、签名与更新、权限、远程访问和许可证的改动**：还需要维护者批准。
+   - **涉及工作流、依赖、签名与更新、权限、远程访问的改动**：还需要维护者批准。
    - **其他改动**，例如用户看不到界面变化的 Bug 修复或已批准的功能：两份评审都同意且 CI 通过后即可合并。
 
 CLA 已签署、检查全部通过、评审对话全部解决后，PR 才会合并。PR 只合入 `dev`；合入 `main` 和发版只由维护者操作。
@@ -66,10 +66,9 @@ CLA 已签署、检查全部通过、评审对话全部解决后，PR 才会合�
 - 忽视仓库规范、未经实测的批量生成式低质 PR 会被直接关闭。
 - Commit 信息、PR 描述和代码注释保持简洁客观，不附带工具自动生成的署名尾巴。
 
-### 许可证、依赖与商标边界
+### 依赖与商标边界
 
-- **开源协议与 CLA**：本仓库代码采用 [AGPL-3.0](./LICENSE) 许可（含 [LICENSE-EXCEPTION](./LICENSE-EXCEPTION) 中的 affectUI 附加许可；`packages/plugin-api` 采用 [MIT](./packages/plugin-api/LICENSE)）。签署 [KettuAI CLA](https://github.com/KettuAI/.github/blob/main/CLA.md) 后，你仍保留自己代码的著作权，同时向项目方授予开源及商业再授权所需的许可。
-- **第三方依赖与代码复用**：未经维护者在 Issue 中提前同意，禁止新增第三方依赖；新依赖与复用代码仅限 MIT / Apache-2.0 / BSD / ISC 等宽松商业友好协议，严禁搬运外部 GPL/AGPL 或无许可证代码。涉及 `src/renderer/src/components/affect/` 请先阅读 `LICENSE-EXCEPTION`。
+- **第三方依赖与代码复用**：未经维护者在 Issue 中提前同意，禁止新增第三方依赖。
 - **商标声明**：Kettu 名称、Logo 及官方品牌资产归 KettuAI 所有，修改后的衍生分发不得冒用官方名义。
 
 ## 本地开发与 UI 技术栈

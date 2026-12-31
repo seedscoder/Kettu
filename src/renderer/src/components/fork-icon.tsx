@@ -1,4 +1,4 @@
-// Lucide's Split, https://lucide.dev/icons/split (ISC License, Copyright (c) Lucide Contributors).
+// Lucide's Split, https://lucide.dev/icons/split (Copyright (c) Lucide Contributors).
 
 /** Fork's icon: Split turned to branch off to the right, at 1.9; Hugeicons has none like it. */
 export function ForkIcon({ size = 16, className }: { size?: number; className?: string }) {

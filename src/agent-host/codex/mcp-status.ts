@@ -1,5 +1,5 @@
 // `/mcp`: the MCP servers' status as Markdown, and the startup of the servers a reconnect restarts.
-// The format is adapted from codex-acp 2.2.2 (Apache-2.0, Copyright 2025 JetBrains s.r.o.):
+// The format is adapted from codex-acp 2.2.2 (Copyright 2025 JetBrains s.r.o.):
 // https://github.com/agentclientprotocol/codex-acp
 
 import { t } from '../i18n'

@@ -83,7 +83,6 @@ describe('the publish page’s edits', () => {
     visibility: 'link',
     examples: ['Write the description for this branch'],
     homepage: null,
-    license: 'MIT',
     updatedAt: 1_770_000_000_000,
   }
 

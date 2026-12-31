@@ -29,8 +29,8 @@ import { MoreMenu } from './market-item'
 import { installsFact, sourceFact, updatedFact, versionFact, websiteFact } from './market-facts'
 import { MarketButton, Shelf } from './market-ui'
 import { ListingDialogs, type ListingDialog } from './publish-dialogs'
-import { AddMore, CategoryPick, ExamplesShelf, LicensePick, WebsiteFact } from './publish-extras'
-import { licenseName, splitReason } from './publish-words'
+import { AddMore, CategoryPick, ExamplesShelf, WebsiteFact } from './publish-extras'
+import { splitReason } from './publish-words'
 import { openNewVersion, openPublishFolder } from './publish-flow'
 import { languageName } from './publish-language'
 import {
@@ -114,7 +114,6 @@ function OwnListing({
   const text = useListingText(listing, textApi)
   const [dialog, setDialog] = useState<ListingDialog | null>(null)
   const [categoryOpen, setCategoryOpen] = useState(false)
-  const [licenseOpen, setLicenseOpen] = useState(false)
   const [websiteOpen, setWebsiteOpen] = useState(false)
   const [exampleAt, setExampleAt] = useState<number | null>(null)
   const picker = useShotPicker(textApi ? text.shots.add : null)
@@ -190,23 +189,6 @@ function OwnListing({
     versionFact(t, current ?? held?.version ?? refused?.version),
     updatedFact(t, listing.updatedAt),
     visibility !== 'private' && installsFact(t, listing.installs.total),
-    textApi &&
-      (edit
-        ? {
-            label: t('market.facts.license'),
-            value: (
-              <LicensePick
-                value={now.license ?? null}
-                needed={false}
-                open={licenseOpen}
-                onOpenChange={setLicenseOpen}
-                onChange={(license) => text.change({ license })}
-              />
-            ),
-          }
-        : now.license
-          ? { label: t('market.facts.license'), value: licenseName(now.license) }
-          : null),
     edit && {
       label: t('publishPage.block.category'),
       value: (
@@ -245,7 +227,6 @@ function OwnListing({
   ]
   const pinnedFacts = (
     [
-      ['license', t('market.facts.license')],
       ['category', t('publishPage.block.category')],
       ['homepage', t('market.facts.website')],
     ] as const

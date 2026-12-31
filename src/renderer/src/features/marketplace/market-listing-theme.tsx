@@ -46,7 +46,7 @@ import { listingAbout, useListedItem } from './use-listed-item'
 import type { ListedPageProps } from './listed-page'
 import { ItemButton, ItemPage, MoreMenu, type ItemAction } from './market-item'
 import { AskShelf, ReadmeShelf, ShotsShelf } from './market-item-parts'
-import { installsFact, licenseFact, linkFact, updatedFact, versionFact } from './market-facts'
+import { installsFact, linkFact, updatedFact, versionFact } from './market-facts'
 import { ThemeWindow } from './market-pictures'
 import { SwatchTile } from './market-tiles'
 import { MarketButton, MarketStatus } from './market-ui'
@@ -206,7 +206,6 @@ export function ListedThemePage({
             credit !== about.maker?.name && { label: t('market.facts.colorsBy'), value: credit },
           versionFact(t, installed?.marketplace?.version ?? listing.version),
           updatedFact(t, listing.updatedAt),
-          licenseFact(t, listing.license ?? installed?.theme.license),
           linkFact(t, links),
         ]}
         notice={

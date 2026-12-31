@@ -53,7 +53,6 @@ export interface CardManifest {
   /** What each column holds, in order. */
   columns: string[]
   options?: CardOption[]
-  license?: string
 }
 
 export type CardSource =
@@ -214,7 +213,6 @@ function readManifest(source: string, problems: CardProblem[]): CardManifest | n
       wrong(`A card has at most ${CARD_LIMITS.options} \`options\`.`)
     }
   }
-  const license = line(read.license, 64)
   const locales: NonNullable<CardManifest['locales']> = {}
   for (const [language, text] of Object.entries(name.locales)) {
     locales[language] = { ...locales[language], name: text }
@@ -233,7 +231,6 @@ function readManifest(source: string, problems: CardProblem[]): CardManifest | n
     use,
     columns,
     ...(options.length > 0 ? { options } : {}),
-    ...(license ? { license } : {}),
   }
 }
 
@@ -310,7 +307,7 @@ export function validateCardFiles(
   }
   for (const [path, bytes] of byPath) {
     if ([CARD_MANIFEST, CARD_PAGE, CARD_SAMPLE, LISTING_FILE].includes(path)) continue
-    if (isReadmeFile(path) || /^licen[sc]e(?:\.(?:txt|md))?$/i.test(path)) continue
+    if (isReadmeFile(path)) continue
     if (!cardAssetType(path)) {
       problems.push({
         path,

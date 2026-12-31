@@ -10,7 +10,6 @@ import type { ListingManifest } from '@shared/listing-manifest'
 import { CATEGORIES, type MarketCategory } from '@shared/market-categories'
 import type { ListingOrigin, ListingOrigins } from '@shared/market-inspect'
 import {
-  LICENSE_ID,
   LISTING_ABOUT_CHARS,
   LISTING_LINE_CHARS,
   LISTING_NAME_CHARS,
@@ -45,11 +44,10 @@ export interface GithubItem {
   commit: string | null
   tag: string | null
   /** The manifest the item was found by, which a converted plugin no longer has. */
-  manifest: { path: string; license: string | null; homepage: string | null; tags: string[] }
+  manifest: { path: string; homepage: string | null; tags: string[] }
   listing: ListingManifest
   /** By language, '' for the original, with its links pinned to the commit. */
   readmes: Record<string, TextFile>
-  license: TextFile | null
   changelog: TextFile | null
   info: RepositoryInfo | null
   release: RepositoryRelease | null
@@ -145,7 +143,6 @@ export function githubItem(
     manifest: manifestFields(manifestAt, files.get(isFile ? subpath : inFolder(manifestAt))),
     listing: listing ? parseListingManifest(listing.text).manifest : {},
     readmes,
-    license: first(/^(?:LICEN[CS]E|COPYING)(?:\.(?:md|txt))?$/i, true),
     changelog: first(/^CHANGELOG(?:\.md)?$/i, source.only),
     info: source.info,
     release: source.release,
@@ -163,7 +160,7 @@ export function githubItem(
 }
 
 function manifestFields(at: string, data: Buffer | undefined): GithubItem['manifest'] {
-  const none = { path: at, license: null, homepage: null, tags: [] }
+  const none = { path: at, homepage: null, tags: [] }
   if (!data || data.length > TEXT_BYTES) return none
   let raw: Record<string, unknown>
   if (at.endsWith('SKILL.md')) raw = frontmatter(data.toString('utf8'))
@@ -178,7 +175,6 @@ function manifestFields(at: string, data: Buffer | undefined): GithubItem['manif
   const words = Array.isArray(raw.keywords) ? raw.keywords : []
   return {
     path: at,
-    license: licenseId(raw.license),
     homepage,
     tags: [
       ...new Set(
@@ -194,9 +190,6 @@ function manifestFields(at: string, data: Buffer | undefined): GithubItem['manif
 
 const isHttps = (value: unknown): value is string =>
   typeof value === 'string' && value.length <= 2048 && /^https:\/\/\S+$/.test(value)
-
-const licenseId = (value: unknown): string | null =>
-  typeof value === 'string' && LICENSE_ID.test(value.trim()) ? value.trim() : null
 
 /**
  * Fills what a check of the item's folder left empty, in the table's order, and says where every
@@ -268,18 +261,6 @@ export function applyGithubFields(check: FolderCheck, item: GithubItem): Listing
   if (check.tags.length > 0) origins.tags = listing.tags ? fromListing : fromManifest
 
   const facts = check.listing
-  const ownLicense = facts.license ?? licenseId(check.plugin?.license) ?? manifest.license
-  const fileLicense = item.license ? licenseOfText(item.license.text) : null
-  facts.license = ownLicense ?? fileLicense ?? licenseId(info?.license)
-  if (facts.license) {
-    origins.license = listing.license
-      ? fromListing
-      : ownLicense
-        ? fromManifest
-        : fileLicense
-          ? { file: item.license!.path }
-          : fromRepository
-  }
   const ownHomepage = facts.homepage ?? manifest.homepage
   facts.homepage = ownHomepage ?? (isHttps(info?.homepage) ? info.homepage : null)
   if (facts.homepage) {
@@ -342,10 +323,9 @@ export function splitEdits(
     manifest.about = given.about
     change.about = wanted.about ?? ''
   }
-  for (const key of ['homepage', 'license'] as const) {
-    if (!given[key] || given[key] === wanted[key]) continue
-    manifest[key] = given[key]
-    change[key] = wanted[key] ?? null
+  if (given.homepage && given.homepage !== wanted.homepage) {
+    manifest.homepage = given.homepage
+    change.homepage = wanted.homepage ?? null
   }
   const categories = wanted.categories ?? (wanted.category ? [wanted.category] : [])
   if (given.category && categories.join() !== given.category) {
@@ -465,26 +445,6 @@ export function categoryOf(words: readonly string[]): MarketCategory | null {
     if (found) return found
   }
   return null
-}
-
-const LICENSES: readonly [RegExp, string][] = [
-  [/GNU AFFERO GENERAL PUBLIC LICENSE\s+Version 3/i, 'AGPL-3.0'],
-  [/GNU LESSER GENERAL PUBLIC LICENSE\s+Version 3/i, 'LGPL-3.0'],
-  [/GNU GENERAL PUBLIC LICENSE\s+Version 3/i, 'GPL-3.0'],
-  [/GNU GENERAL PUBLIC LICENSE\s+Version 2/i, 'GPL-2.0'],
-  [/Apache License\s+Version 2\.0/i, 'Apache-2.0'],
-  [/Mozilla Public License,? Version 2\.0/i, 'MPL-2.0'],
-  [/This is free and unencumbered software released into the public domain/i, 'Unlicense'],
-  [/CC0 1\.0 Universal/i, 'CC0-1.0'],
-  [/Permission is hereby granted, free of charge, to any person obtaining a copy/i, 'MIT'],
-  [/Permission to use, copy, modify, and\/or distribute this software for any/i, 'ISC'],
-  [/Redistribution and use in source and binary forms[\s\S]*Neither the name/i, 'BSD-3-Clause'],
-  [/Redistribution and use in source and binary forms/i, 'BSD-2-Clause'],
-]
-
-/** The SPDX id of a well-known license's text; null for any other. */
-export function licenseOfText(text: string): string | null {
-  return LICENSES.find(([pattern]) => pattern.test(text))?.[1] ?? null
 }
 
 /** A README's lines of prose: no headings, badges, quotes, lists, tables, HTML or code. */

@@ -3,7 +3,6 @@
   "name": "High Contrast Compact",
   "author": "Kettu",
   "version": "1.0.0",
-  "license": "MIT",
   "description": "High-contrast compact workspace with crisp borders, tight spacing, and no motion.",
   "fonts": {
     "ui": "system",

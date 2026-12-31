@@ -1,4 +1,3 @@
-// affectUI - licensed under https://www.affectui.com/license, not under this project's open-source license.
 "use client";
 
 import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";

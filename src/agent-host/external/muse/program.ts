@@ -1,4 +1,4 @@
-// The mused program an account at Muse runs on (MIT, https://github.com/yodeput/mused). Kettu
+// The mused program an account at Muse runs on (https://github.com/yodeput/mused). Kettu
 // downloads the one version it was checked with on first use, compares its hash, and shares it
 // between the accounts. The signed harness manifest can hold that version back.
 

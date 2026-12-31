@@ -849,7 +849,6 @@ export interface Theme {
   name: string
   author?: string
   version?: string
-  license?: string
   description?: string
   /** Package-relative preview image path under `assets/`; read as the image of the theme's own mode. */
   preview?: string
@@ -1151,7 +1150,6 @@ export function themeHasMixPart(theme: Theme, part: ThemeMixPart): boolean {
 const MAX_NAME = 64
 const MAX_AUTHOR = 100
 const MAX_VERSION = 32
-const MAX_LICENSE = 64
 const MAX_DESCRIPTION = 280
 const MAX_COLOR = 100
 const MAX_GRADIENT = 512
@@ -1203,7 +1201,6 @@ const TOP_KEYS_V2 = new Set([
   'name',
   'author',
   'version',
-  'license',
   'description',
   'preview',
   'locales',
@@ -1693,11 +1690,6 @@ export function parseThemeFile(source: string, options: ParseThemeOptions = {}):
   }
 
   if (isV2) {
-    if (raw['license'] !== undefined) {
-      const license = plainText(raw['license'], MAX_LICENSE)
-      if (license === null) return fail({ code: 'invalid-field', path: 'license' }, ['license'])
-      theme.license = license
-    }
     if (raw['description'] !== undefined) {
       const description = plainText(raw['description'], MAX_DESCRIPTION)
       if (description === null) {

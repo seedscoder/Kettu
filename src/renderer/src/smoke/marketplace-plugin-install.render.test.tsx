@@ -37,7 +37,6 @@ function makePlan(token = 'tok-1', title = 'Theme Widgets', source = SOURCE): Pl
       author: 'acme',
       homepage: null,
       repository: null,
-      license: 'MIT',
       titles: {},
       descriptions: {},
       kettu: null,

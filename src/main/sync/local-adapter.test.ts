@@ -6410,7 +6410,6 @@ describe('DesktopLocalSyncAdapter restoreBackupState unavailableScopes protectio
               author: null,
               homepage: null,
               repository: null,
-              license: null,
               titles: {},
               descriptions: {},
               kettu: null,

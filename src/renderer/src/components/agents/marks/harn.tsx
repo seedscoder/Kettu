@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import type { MarkBodyProps } from './index'
 
-// Harn mark: https://github.com/burin-labs/harn (Apache-2.0), Copyright 2026 Burin Labs, LLC.
+// Harn mark: https://github.com/burin-labs/harn, Copyright 2026 Burin Labs, LLC.
 export const viewBox = '0 0 32 32'
 
 export function Body({ mono }: MarkBodyProps) {

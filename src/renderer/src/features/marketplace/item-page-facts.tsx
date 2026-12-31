@@ -11,8 +11,7 @@ import { currentLocale } from '@renderer/lib/i18n'
 import { FactLink, type FactItem } from './item-page-parts'
 
 /** The standard cells of the facts grid, in order; a kind swaps a cell for its own. */
-export type FactKey =
-  'version' | 'updated' | 'installs' | 'size' | 'languages' | 'license' | 'source'
+export type FactKey = 'version' | 'updated' | 'installs' | 'size' | 'languages' | 'source'
 
 export interface ListingFactsInput {
   version?: string | null
@@ -24,7 +23,6 @@ export interface ListingFactsInput {
   size?: ReactNode
   /** BCP 47 tags the listing's text is written in, the original first. */
   languages?: readonly string[] | null
-  license?: string | null
   source?: { label: string; href?: string | null } | null
   /** What the author filled in, after every other cell. */
   links?: AuthorLinks
@@ -74,7 +72,6 @@ export function listingFacts(input: ListingFactsInput, t: TFunction<'marketplace
             value: input.languages.map(languageName).join(' · '),
           }
         : null,
-    license: input.license ? { label: t('itemPage.v5.facts.license'), value: input.license } : null,
     source: input.source
       ? {
           label: t('itemPage.facts.source'),
@@ -86,15 +83,7 @@ export function listingFacts(input: ListingFactsInput, t: TFunction<'marketplace
         }
       : null,
   }
-  const order: FactKey[] = [
-    'version',
-    'updated',
-    'installs',
-    'size',
-    'languages',
-    'license',
-    'source',
-  ]
+  const order: FactKey[] = ['version', 'updated', 'installs', 'size', 'languages', 'source']
   const cells = order
     .map((key) => (input.swap && key in input.swap ? (input.swap[key] ?? null) : standard[key]))
     .filter((fact): fact is FactItem => fact !== null)

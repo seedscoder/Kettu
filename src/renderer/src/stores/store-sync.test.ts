@@ -28201,7 +28201,6 @@ describe('renderer store async synchronization races', { timeout: 20_000 }, () =
           author: null,
           homepage: null,
           repository: null,
-          license: null,
           titles: {},
           descriptions: {},
           kettu: null,
@@ -28570,7 +28569,6 @@ describe('renderer store async synchronization races', { timeout: 20_000 }, () =
         repository: 'https://github.com/example/skills',
         path: 'alpha',
         version: 'abc1234',
-        license: 'MIT',
         allowedTools: [],
       }
 
@@ -31798,7 +31796,6 @@ describe('renderer store async synchronization races', { timeout: 20_000 }, () =
         author: 'kettu',
         homepage: null,
         repository: null,
-        license: 'MIT',
         titles: {},
         descriptions: {},
         kettu: null,

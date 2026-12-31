@@ -1,7 +1,7 @@
 // Kimi Code's plan usage, as its own client reads it from /coding/v1/usages (2.6.2): the windows
 // and the extra-usage wallet. OpenCode's Kimi Code plan reads the same reply with an API key.
 // Follows Magpie, https://github.com/yetone/magpie/blob/3b643f3/internal/provider/planquota.go
-// Copyright (c) 2026 yetone. MIT License.
+// Copyright (c) 2026 yetone.
 
 import { createHash } from 'node:crypto'
 import path from 'node:path'

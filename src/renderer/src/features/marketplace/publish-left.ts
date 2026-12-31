@@ -11,13 +11,7 @@ import { spaced } from './publish-words'
 /** Each thing that is left, in words, with the way to it. */
 export function useLeftRows(
   review: PublishReview,
-  {
-    pickCategory,
-    pickLicense,
-  }: {
-    pickCategory: () => void
-    pickLicense: () => void
-  },
+  { pickCategory }: { pickCategory: () => void },
 ): { blocking: LeftRow[]; suggested: LeftRow[] } {
   const { t } = useTranslation('marketplace')
   const { left, text, rows, failedRows } = review
@@ -69,13 +63,6 @@ export function useLeftRows(
           title: t('publishPage.left.category'),
           why: t('publishPage.left.categoryWhy'),
           run: pickCategory,
-        }
-      case 'license':
-        return {
-          key,
-          title: t('market.publish.license'),
-          why: t('market.publish.licenseLine'),
-          run: pickLicense,
         }
       case 'checks':
         return {

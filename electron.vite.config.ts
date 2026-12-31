@@ -14,10 +14,8 @@ import { ssh2PureJs } from './tools/build/ssh2-pure-js'
 import { startupGroup } from './tools/build/startup-groups'
 import { iconSet } from './tools/build/icon-set'
 import { themeIcons } from './tools/build/theme-icons'
-import { thirdPartyNotices } from './tools/build/third-party-notices'
 
 const sharedAlias = { '@shared': resolve('src/shared') }
-const notices = thirdPartyNotices(resolve('.'))
 const runtime = (): ReturnType<typeof pageRuntime> =>
   pageRuntime(resolve('src/shared/artifact-runtime/runtime.ts'))
 
@@ -114,7 +112,7 @@ const PAGES = {
 export default defineConfig({
   main: {
     resolve: { alias: sharedAlias },
-    plugins: [ssh2PureJs(), csstreeInlineData(), notices(), runtime(), asciiSources()],
+    plugins: [ssh2PureJs(), csstreeInlineData(), runtime(), asciiSources()],
     build: {
       rolldownOptions: {
         input: {
@@ -134,7 +132,6 @@ export default defineConfig({
   },
   preload: {
     resolve: { alias: sharedAlias },
-    plugins: [notices()],
     // Each page's preload is one file, since a sandboxed preload can require no chunk of its own.
     build: {
       isolatedEntries: true,
@@ -165,7 +162,6 @@ export default defineConfig({
       react(),
       tailwindcss(),
       cn({ full: true, out: 'src/lib/cn-tables.ts' }),
-      notices(),
       runtime(),
       pluginFrame(resolve('src/renderer/src/lib/plugin-frame/runtime.ts')),
       mermaidCore(),

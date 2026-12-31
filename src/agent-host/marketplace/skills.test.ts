@@ -30,12 +30,7 @@ import type { GuideFlags } from '../guide/guide'
 import { tarball } from '../testing/tarball'
 import { blobSha } from './github-tree'
 import { inspectGithubToAdd, inspectLocalPath } from './inspect'
-import {
-  SKILL_REPOSITORIES,
-  licenseOfText,
-  repositoryId,
-  type SkillRepositorySpec,
-} from './skill-catalog'
+import { SKILL_REPOSITORIES, repositoryId, type SkillRepositorySpec } from './skill-catalog'
 import { isIgnoredSkillEntry } from './ignored-entries'
 import { MarketSkillsService, skillsCatalogFile, type RepositoryCopy } from './skills'
 
@@ -1441,7 +1436,7 @@ describe('the skill catalog', () => {
           commit: COMMIT_A,
           etag: '"a"',
           dir: COMMIT_A,
-          skills: [{ ...plain, license: null, allowedTools: [] }],
+          skills: [{ ...plain, allowedTools: [] }],
         },
       },
     })
@@ -1512,7 +1507,6 @@ describe('the skill catalog', () => {
     }
 
     const kitFiles = (version: string): Files => ({
-      LICENSE: 'MIT License',
       'src/big.ts': 'the project',
       'skills/alpha/SKILL.md': SKILL_MD('alpha', `Alpha ${version}.`),
       'skills/alpha/scripts/run it.sh': `echo ${version}`,
@@ -1539,14 +1533,13 @@ describe('the skill catalog', () => {
       const service = makeService([], fetcher, [byFolder])
       const read = await service.skills()
       expect(read.error).toBeNull()
-      expect(read.catalog.map((s) => [s.name, s.description, s.license, s.version])).toEqual([
-        ['alpha', 'Alpha one.', 'MIT', COMMIT_A],
-        ['beta', 'Beta one.', 'MIT', COMMIT_A],
+      expect(read.catalog.map((s) => [s.name, s.description, s.version])).toEqual([
+        ['alpha', 'Alpha one.', COMMIT_A],
+        ['beta', 'Beta one.', COMMIT_A],
       ])
       expect(state.asked.sort()).toEqual([
         'api.github.com/repos/example/kit/commits/main',
         `api.github.com/repos/example/kit/git/trees/${COMMIT_A}`,
-        raw(COMMIT_A, 'LICENSE'),
         raw(COMMIT_A, 'skills/alpha/SKILL.md'),
         raw(COMMIT_A, 'skills/beta/SKILL.md'),
       ])
@@ -1691,7 +1684,7 @@ describe('the skill catalog', () => {
         commit: COMMIT_A,
         etag: null,
         dir: COMMIT_A,
-        skills: [{ ...alpha, license: null, allowedTools: [] }],
+        skills: [{ ...alpha, allowedTools: [] }],
         naming: 2,
       }
       file.save({
@@ -1772,16 +1765,5 @@ describe('the skill catalog', () => {
       expect(item.read.length).toBeGreaterThan(0)
       for (const folder of item.read) expect(folder).not.toMatch(/^\/|\/$|\.\.|\\/)
     }
-  })
-
-  it('tells a GPL grant to later versions from the bare license', () => {
-    expect(
-      licenseOfText(
-        'This program is free software; you can redistribute it and/or modify it under the terms ' +
-          'of the GNU General Public License as published by the Free Software Foundation; either ' +
-          'version 2 of the License, or (at your option) any later version.',
-      ),
-    ).toBe('GPL-2.0-or-later')
-    expect(licenseOfText('GNU GENERAL PUBLIC LICENSE\nVersion 3, 29 June 2007')).toBe('GPL-3.0')
   })
 })

@@ -2,7 +2,7 @@
 // lines that carry the message's usage, and the running totals it writes when a process ends, which
 // also count the requests it writes no message for.
 // Ported from cc-switch, https://github.com/farion1231/cc-switch/blob/7da2553/src-tauri/src/services/session_usage.rs
-// Copyright (c) 2025 Jason Young. MIT License.
+// Copyright (c) 2025 Jason Young.
 
 import { existsSync, type Dirent } from 'node:fs'
 import { readdir, realpath, stat } from 'node:fs/promises'

@@ -10,10 +10,6 @@ import { asciiSources } from './tools/build/ascii-source'
 import { csstreeInlineData } from './tools/build/csstree-inline-data'
 import { pageRuntime } from './tools/build/page-runtime'
 import { ssh2PureJs } from './tools/build/ssh2-pure-js'
-import {
-  protocolBridgeNotice,
-  standaloneThirdPartyNotices,
-} from './tools/build/third-party-notices'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const source = (file: string): string => fileURLToPath(new URL(file, import.meta.url))
@@ -52,11 +48,6 @@ export default defineConfig({
     ssh2PureJs(),
     csstreeInlineData(),
     pluginEngine(),
-    standaloneThirdPartyNotices(
-      root,
-      ['node-pty', 'node-datachannel'],
-      [protocolBridgeNotice(root)],
-    ),
     pageRuntime(source('src/shared/artifact-runtime/runtime.ts')),
     asciiSources(),
   ],

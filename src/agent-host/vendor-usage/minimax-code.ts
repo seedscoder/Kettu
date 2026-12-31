@@ -4,7 +4,7 @@
 // 两者返回相同的 5 小时与周配额窗口；OpenCode 的 MiniMax 套餐同样复用前者解析逻辑。
 // 响应解析参考 Magpie：
 // https://github.com/yetone/magpie/blob/3b643f3/internal/provider/planquota.go
-// Copyright (c) 2026 yetone. MIT License.
+// Copyright (c) 2026 yetone.
 
 import { createHash } from 'node:crypto'
 import { stat } from 'node:fs/promises'

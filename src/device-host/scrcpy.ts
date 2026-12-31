@@ -1,4 +1,4 @@
-// The wire protocol of scrcpy's server (Apache-2.0), pinned to the version Kettu ships: the video
+// The wire protocol of scrcpy's server, pinned to the version Kettu ships: the video
 // socket's metadata and packets, and the control messages Kettu sends. There is no compatibility
 // between versions, so the server's version is part of how it is started.
 // https://github.com/Genymobile/scrcpy/blob/v5.1/doc/develop.md

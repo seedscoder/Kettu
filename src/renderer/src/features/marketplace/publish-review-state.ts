@@ -116,7 +116,6 @@ function blockOf(field: string | null | undefined): Block | null {
     case 'category':
     case 'tags':
       return 'category'
-    case 'license':
     case 'homepage':
     case 'source':
       return 'links'
@@ -175,13 +174,12 @@ export function usePublishReview(
   // An existing listing's README in another language than its original, as typed here.
   const [ownReadmes, setOwnReadmes] = useState<Record<string, string>>({})
   const [ownCategories, setOwnCategories] = useState<string[] | undefined>(flow.edits?.categories)
-  const [ownExtras, setOwnExtras] = useState<
-    Partial<Record<'homepage' | 'license', string | null>> & { examples?: string[] }
-  >(() => ({
-    ...(flow.edits?.examples ? { examples: flow.edits.examples } : {}),
-    ...(flow.edits?.homepage !== undefined ? { homepage: flow.edits.homepage } : {}),
-    ...(flow.edits?.license !== undefined ? { license: flow.edits.license } : {}),
-  }))
+  const [ownExtras, setOwnExtras] = useState<{ homepage?: string | null; examples?: string[] }>(
+    () => ({
+      ...(flow.edits?.examples ? { examples: flow.edits.examples } : {}),
+      ...(flow.edits?.homepage !== undefined ? { homepage: flow.edits.homepage } : {}),
+    }),
+  )
   const [notes, setNotes] = useState(flow.edits?.notes ?? stored?.notes ?? first?.notes ?? '')
   const [visibility, setVisibility] = useState<PublishVisibility>(
     flow.edits?.visibility ??
@@ -432,14 +430,12 @@ export function usePublishReview(
       ? planText?.examples?.[text.original === UNKNOWN_LANGUAGE ? 'en' : text.original]
       : undefined) ??
     []
-  const extra = (key: 'homepage' | 'license'): string | null =>
-    key in ownExtras
-      ? (ownExtras[key] ?? null)
-      : unsaved[key] !== undefined
-        ? unsaved[key]
-        : (under?.[key] ?? (listing ? listing[key] : planText?.[key]) ?? null)
-  const homepage = extra('homepage')
-  const license = extra('license')
+  const homepage =
+    'homepage' in ownExtras
+      ? (ownExtras.homepage ?? null)
+      : unsaved.homepage !== undefined
+        ? unsaved.homepage
+        : (under?.homepage ?? (listing ? listing.homepage : planText?.homepage) ?? null)
   const categoryRequired =
     fresh && ask !== null && !['theme', 'avatar-pack', 'card'].includes(ask.item.kind)
   const languages = text ? publishLanguages(text.original) : []
@@ -461,7 +457,7 @@ export function usePublishReview(
         ? {}
         : origins
   const lineTouched = ownText !== null
-  const extraOrigin = <K extends 'examples' | 'homepage' | 'license'>(key: K) =>
+  const extraOrigin = <K extends 'examples' | 'homepage'>(key: K) =>
     key in ownExtras ? undefined : textOrigins[key]
   // Where the service keeps a README per language, another language than the original has its own;
   // else the page has the one README, which only its original language writes.
@@ -506,7 +502,6 @@ export function usePublishReview(
           visibility: null,
           examples: null,
           homepage: null,
-          license: null,
           unsaved: lacks,
           updatedAt: 0,
         }
@@ -783,11 +778,11 @@ export function usePublishReview(
     changing({ examples: next })
     writeBack({ examples: next })
   }
-  const setLink = (key: 'homepage' | 'license', next: string | null) => {
-    setOwnExtras((now) => ({ ...now, [key]: next }))
-    updatePublishFlowEdits(id, { [key]: next })
-    changing({ [key]: next })
-    writeBack({ [key]: next })
+  const setHomepage = (homepage: string | null) => {
+    setOwnExtras((now) => ({ ...now, homepage }))
+    updatePublishFlowEdits(id, { homepage })
+    changing({ homepage })
+    writeBack({ homepage })
   }
   const shots = usePublishShots({
     flowId: id,
@@ -976,16 +971,12 @@ export function usePublishReview(
     }
   }
 
-  // Others need to know what they may do with it; what only the user installs needs none.
-  const licenseNeeded = fresh && textApi && visibility !== 'private'
   const left = text
     ? publishLeft({
         listing: text,
         interfaceLanguage: mine,
         categoryRequired,
         category,
-        licenseRequired: licenseNeeded,
-        license,
         failedChecks: failedRows,
         // A skill's own file says how it is used where nothing longer was written.
         readme: about || plan?.skillFile || (listing ? '' : (plan?.readmes?.[''] ?? '')),
@@ -1015,7 +1006,6 @@ export function usePublishReview(
         change.examples = examples
       }
       if (homepage !== (listing.homepage ?? null)) change.homepage = homepage
-      if (license !== (listing.license ?? null)) change.license = license
     }
     const locales = localesOf(text)
     const kept = listingTextOf(listing.name, listing.description, text.original, listing.locales)
@@ -1037,7 +1027,6 @@ export function usePublishReview(
       locales,
       ...(textApi && examples.length > 0 ? { examples } : {}),
       ...(textApi && homepage ? { homepage } : {}),
-      ...(textApi && license ? { license } : {}),
       ...(textApi && shots.picked ? { screenshots: shots.picked } : {}),
     }
   }
@@ -1073,7 +1062,6 @@ export function usePublishReview(
       visibility: fresh ? visibility : null,
       examples: ownExtras.examples ?? stored?.examples ?? null,
       homepage: 'homepage' in ownExtras ? (ownExtras.homepage ?? null) : (stored?.homepage ?? null),
-      license: 'license' in ownExtras ? (ownExtras.license ?? null) : (stored?.license ?? null),
       ...(newVersion ? { unsaved: lacks } : {}),
       updatedAt: 0,
     }
@@ -1281,9 +1269,7 @@ export function usePublishReview(
     examples,
     setExamples,
     homepage,
-    license,
-    licenseNeeded,
-    setLink,
+    setHomepage,
     shots,
     shotsChange,
     origins,

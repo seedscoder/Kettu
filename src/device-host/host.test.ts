@@ -2079,12 +2079,12 @@ describe('DeviceManager per-provider failure backoff and log deduplication (#652
     expect(fake.androidCalls).toBe(6)
 
     // Tick at t=35s: simulators retries with a DIFFERENT error -> logged once, failure #3 -> 40s backoff (nextAttemptAt = 75s).
-    fake.simulatorsError = new Error('Xcode license agreement required')
+    fake.simulatorsError = new Error('Xcode setup required')
     await advancePollTicks(1)
     expect(fake.listCalls).toBe(3)
     expect(logs).toEqual([
       'Cannot list simulators: Error: CoreSimulatorService unavailable',
-      'Cannot list simulators: Error: Xcode license agreement required',
+      'Cannot list simulators: Error: Xcode setup required',
     ])
 
     // Recovery at t=75s: simulators succeeds -> logs recovery and resets backoff to normal 5s polling.
@@ -2098,10 +2098,10 @@ describe('DeviceManager per-provider failure backoff and log deduplication (#652
     expect(fake.listCalls).toBe(5)
 
     // A later failure after recovery logs once again (dedup state was reset).
-    fake.simulatorsError = new Error('Xcode license agreement required')
+    fake.simulatorsError = new Error('Xcode setup required')
     await advancePollTicks(1)
     expect(fake.listCalls).toBe(6)
-    expect(logs.at(-1)).toBe('Cannot list simulators: Error: Xcode license agreement required')
+    expect(logs.at(-1)).toBe('Cannot list simulators: Error: Xcode setup required')
   })
 
   it('bypasses active backoff on explicit list() refresh and resets backoff upon recovery', async () => {

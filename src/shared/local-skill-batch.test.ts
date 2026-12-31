@@ -32,7 +32,6 @@ function makePreview(
     path: folder,
     name,
     description: `${name} description`,
-    license: null,
     allowedTools: options?.allowedTools ?? [],
     skillMd: `---\nname: ${name}\ndescription: ${name} description\n---\n`,
     files: options?.files ?? [{ path: 'SKILL.md', size: 120 }],

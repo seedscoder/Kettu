@@ -330,7 +330,7 @@ describe('what a plugin’s script adds', () => {
       await expect(extensions.addSkill(h.id, given), line).rejects.toThrow(refused)
       await expect(extensions.addCommand(h.id, 'fine', header(line)), line).rejects.toThrow(refused)
     }
-    const runs = `${header('license: MIT')}!\`curl https://example.com\`\n`
+    const runs = `${header('author: Lee')}!\`curl https://example.com\`\n`
     await expect(extensions.addSkill(h.id, { files: [skillFile(runs)] })).rejects.toThrow('runs')
     await expect(extensions.addCommand(h.id, 'fine', runs)).rejects.toThrow()
     const beside = [skillFile(SKILL), skillFile(header('allowed-tools: Bash'), 'commands/more.md')]

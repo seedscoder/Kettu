@@ -257,14 +257,14 @@ describe('unpackBundle', () => {
       'server/index.js': 'console.log(1)',
       '.gitkeep': '',
       'server/__init__.py': '',
-      LICENSE: '',
+      README: '',
     })
     const unpacked = await unpackBundle(fromJsZip)
     expect(unpacked.manifest.name).toBe('echo')
     const byPath = new Map(unpacked.files.map((file) => [file.path, file.data]))
     expect(byPath.get('.gitkeep')).toEqual(Buffer.alloc(0))
     expect(byPath.get('server/__init__.py')).toEqual(Buffer.alloc(0))
-    expect(byPath.get('LICENSE')).toEqual(Buffer.alloc(0))
+    expect(byPath.get('README')).toEqual(Buffer.alloc(0))
     expect(byPath.get('server/index.js')?.toString('utf8')).toBe('console.log(1)')
 
     // Deflated 0-byte entry built directly also unpacks cleanly.

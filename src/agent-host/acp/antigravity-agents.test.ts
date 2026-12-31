@@ -310,7 +310,6 @@ describe('an added Google Antigravity agent', () => {
       region: 'us',
       user_tier: 'gcp-ge-standard-tier',
       tier_display_name: 'Gemini Enterprise Standard',
-      license_type: 1,
     })
     const settingsJson = JSON.stringify({ gcp: { project: 'my-ge-project', location: 'us' } })
     const onboardingJson = JSON.stringify({ enterpriseOnboardingComplete: true })

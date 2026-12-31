@@ -1533,7 +1533,7 @@ export class MarketTools {
 
   /**
    * The parts of a first publish's manifest the publisher changed on the publish page: its name,
-   * one line, about, categories, other languages, examples, homepage and license; an `about`
+   * one line, about, categories, other languages, examples and homepage; an `about`
    * left empty leaves it out.
    */
   private listingText(plan: Plan, text: PublishListingText): Partial<PublishManifest> {
@@ -1552,7 +1552,6 @@ export class MarketTools {
         ? { examples: { ...plan.check.listing?.examples, [language]: text.examples } }
         : {}),
       ...(text.homepage ? { homepage: text.homepage } : {}),
-      ...(text.license ? { license: text.license } : {}),
     }
   }
 
@@ -2537,7 +2536,6 @@ function manifestLocales(
 function firstListingText(check: FolderCheck): Partial<PublishManifest> {
   const facts = check.listing
   const homepage = facts?.homepage ?? check.plugin?.homepage ?? null
-  const license = facts?.license ?? check.plugin?.license ?? null
   const repository = check.plugin?.repository ?? null
   return {
     ...(check.category ? { category: check.category } : {}),
@@ -2546,7 +2544,6 @@ function firstListingText(check: FolderCheck): Partial<PublishManifest> {
     ...(check.locales ? { locales: manifestLocales(check.locales) } : {}),
     ...(facts?.examples ? { examples: facts.examples } : {}),
     ...(homepage ? { homepage } : {}),
-    ...(license ? { license } : {}),
     ...(repository ? { repository } : {}),
     ...(facts && facts.screenshots.length > 0 ? { screenshots: facts.screenshots } : {}),
   }

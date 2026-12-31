@@ -84,7 +84,6 @@ function SaveThemeForm({
   const [name, setName] = useState(() => defaultExportName(themeId, baseTheme))
   const [author, setAuthor] = useState(() => baseTheme?.author ?? '')
   const [version, setVersion] = useState(() => baseTheme?.version ?? '1.0.0')
-  const [license, setLicense] = useState(() => baseTheme?.license ?? 'MIT')
   const [description, setDescription] = useState(() => baseTheme?.description ?? '')
   const [format, setFormat] = useState<'folder' | 'zip'>(isWeb ? 'zip' : 'folder')
   const [busy, setBusy] = useState(false)
@@ -114,7 +113,6 @@ function SaveThemeForm({
         name: trimmedName,
         ...(author.trim() ? { author: author.trim() } : {}),
         ...(version.trim() ? { version: version.trim() } : {}),
-        ...(license.trim() ? { license: license.trim() } : {}),
         ...(description.trim() ? { description: description.trim() } : {}),
       }
       const result = await window.kettu.themes.exportPackage({
@@ -246,13 +244,6 @@ function SaveThemeForm({
             value={version}
             error={versionValid ? undefined : t(`${words}.versionInvalid`)}
             onChange={(event) => setVersion(event.target.value)}
-          />
-          <ValueField
-            label={t(`${words}.licenseLabel`)}
-            maxLength={64}
-            placeholder="MIT"
-            value={license}
-            onChange={(event) => setLicense(event.target.value)}
           />
         </div>
         {!isWeb && (

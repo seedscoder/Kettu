@@ -1130,7 +1130,6 @@
     "side": {
       "path": "文件夹",
       "folder": "复制自",
-      "license": "许可证",
       "agentsCallIt": "智能体叫它"
     },
     "nameTaken": "已经添加过名为 {{name}} 的技能，来自 {{from}}。先移除它：同名的两个技能，智能体只会保留一个。",
@@ -2931,7 +2930,6 @@
         "authorPlaceholder": "你的名字或账号",
         "versionLabel": "版本号",
         "versionInvalid": "请使用语义化版本号（如 1.0.0）。",
-        "licenseLabel": "许可证",
         "descriptionLabel": "简介",
         "descriptionPlaceholder": "用一句话介绍这个主题",
         "formatLabel": "导出格式",
@@ -3236,7 +3234,6 @@
         "installedOn": "装于",
         "size": "大小",
         "languages": "语言",
-        "license": "许可证",
         "homepage": "主页",
         "feedback": "反馈问题",
         "files": "{{size}} · {{count}} 个文件",
@@ -3990,7 +3987,6 @@
     },
     "links": {
       "none": "未填写",
-      "badLicense": "请填 SPDX 标识，例如 MIT",
       "badHomepage": "请填 https 开头的地址"
     },
     "shots": {
@@ -4340,7 +4336,6 @@
       "steps": "步骤",
       "modes": "模式",
       "bothModes": "浅色和深色",
-      "license": "许可证",
       "characters": "角色",
       "expressions": "表情",
       "installs": "安装次数",
@@ -4795,8 +4790,6 @@
       "refused": "被退回",
       "edit": "编辑",
       "preview": "预览",
-      "license": "选一个许可证",
-      "licenseLine": "别人要知道能不能改着用。",
       "clickToEdit": "点哪里就改哪里",
       "here": "这台电脑上的",
       "fromGithub": "GitHub 仓库",
@@ -5008,8 +5001,6 @@
       "kindLine": "你可以先从 GitHub 或文件添加自己的。"
     },
     "draft": {
-      "otherLicense": "别的…",
-      "noLicense": "不写许可证",
       "addExample": "加一句",
       "exampleNth": "第 {{n}} 句",
       "canAdd": "还可以加",

@@ -1,6 +1,6 @@
 import type { MarkBodyProps } from './index'
 
-// Corust Agent mark: ACP Registry, https://github.com/agentclientprotocol/registry (Apache-2.0).
+// Corust Agent mark: ACP Registry, https://github.com/agentclientprotocol/registry.
 // Brand color: the two-tone logo in https://corust.ai's header, brackets in the text color.
 const LEFT =
   'm 297,6493 c -4,-3 -7,-1357 -7,-3008 0,-2390 3,-3005 12,-3012 13,-10 1199,-9 1224,1 11,4 13,61 10,295 -2,159 -7,294 -10,299 -4,7 -112,11 -312,11 -168,0 -309,3 -314,6 -12,7 -13,4775 -2,4792 6,10 85,13 317,15 l 310,3 v 600 l -611,3 c -336,1 -614,-1 -617,-5 z'

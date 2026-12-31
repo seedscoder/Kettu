@@ -107,14 +107,7 @@ import { ItemReport } from './item-report'
 import { LeaveDialog } from './leave-dialog'
 import { listingAbout, useShareAction } from './use-listed-item'
 import { ItemButton, ItemPage, MoreMenu, type ItemAction } from './market-item'
-import {
-  installsFact,
-  licenseFact,
-  linkFact,
-  sourceFact,
-  updatedFact,
-  versionFact,
-} from './market-facts'
+import { installsFact, linkFact, sourceFact, updatedFact, versionFact } from './market-facts'
 import { KETTU_HANDLE, KETTU_MAKER, listingMaker, type Maker } from './makers'
 import { SwatchTile } from './market-tiles'
 import { MarketButton, MarketStatus, Shelf, Tray, type MarketFact } from './market-ui'
@@ -1187,7 +1180,6 @@ function ThemeHomeInner({
           },
           versionFact(t, version),
           updatedFact(t, listing?.updatedAt),
-          licenseFact(t, baseTheme?.license ?? listing?.license),
           source,
         ]}
         notice={notice}

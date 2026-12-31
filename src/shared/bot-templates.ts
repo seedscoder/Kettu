@@ -1,5 +1,5 @@
 // Bot templates for the Kettu Marketplace: pure Tier 1 declarative bundles containing `bot.yaml`
-// and `ROLE.md` plus optional README/LICENSE/.kettu metadata and sanitized static avatar images.
+// and `ROLE.md` plus optional README/.kettu metadata and sanitized static avatar images.
 // Zero scripts, zero binaries, zero private paths or credentials.
 
 import { parseDocument, stringify, visit } from 'yaml'
@@ -168,7 +168,6 @@ const AVATAR_ID_RE = /^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?$/
 const ASSET_IMAGE_RE = /^assets\/(?:[a-z0-9._-]+\/)*[a-z0-9._-]+\.(png|webp|svg)$/i
 const KETTU_META_RE =
   /^\.kettu\/(?:listing\.json|icon\.(?:png|webp|jpe?g|svg)|screenshots\/[^/]+)$/i
-const LICENSE_RE = /^licen[sc]e(?:\.(?:txt|md))?$/i
 const UTF8_KEEP_BOM = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
 
 export type MarketBotTemplateAvatar =
@@ -258,7 +257,6 @@ export interface BotTemplateManifest {
   version?: string
   category?: BotTemplateCategory
   tags?: string[]
-  license?: string
   locales?: Record<string, { name?: string; description?: string }>
   identity?: {
     handle?: string
@@ -546,7 +544,7 @@ export function validateBotTemplateFiles(
 
   for (const [filePath, bytes] of byPath) {
     if (filePath === BOT_TEMPLATE_MANIFEST || filePath === BOT_TEMPLATE_ROLE) continue
-    if (filePath === LISTING_FILE || isReadmeFile(filePath) || LICENSE_RE.test(filePath)) continue
+    if (filePath === LISTING_FILE || isReadmeFile(filePath)) continue
     if (KETTU_META_RE.test(filePath)) continue
     if (ASSET_IMAGE_RE.test(filePath)) {
       if (bytes.byteLength === 0 || bytes.byteLength > BOT_TEMPLATE_LIMITS.avatarBytes) {
@@ -560,7 +558,7 @@ export function validateBotTemplateFiles(
     problems.push({
       path: filePath,
       message:
-        'Bot templates may only include bot.yaml, ROLE.md, README/LICENSE, .kettu/ metadata, and PNG/WebP/SVG images under assets/.',
+        'Bot templates may only include bot.yaml, ROLE.md, README, .kettu/ metadata, and PNG/WebP/SVG images under assets/.',
     })
   }
 
@@ -994,7 +992,6 @@ export function validateBotTemplateFiles(
         .filter((t): t is string => t !== null)
         .slice(0, 12)
     : undefined
-  const license = cleanLine(parsed.license, 64) ?? undefined
   const delivery = hasDeliveryRule(roleMarkdown)
 
   const manifest: BotTemplateManifest = {
@@ -1005,7 +1002,6 @@ export function validateBotTemplateFiles(
     ...(version ? { version } : {}),
     ...(category ? { category } : {}),
     ...(tags && tags.length > 0 ? { tags } : {}),
-    ...(license ? { license } : {}),
     ...(Object.keys(locales).length > 0 ? { locales } : {}),
     ...(handle || avatarSpec
       ? {

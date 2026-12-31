@@ -876,8 +876,8 @@ describe('Nested handoff_to_bot chain lifecycle (#7473)', () => {
     const h2 = await first.handoff({
       botId: botB.id,
       sessionId: wA,
-      text: 'Scan license headers',
-      title: 'License scan',
+      text: 'Scan file headers',
+      title: 'Header scan',
     })
     const wB = h2.botSessionId!
     await finishTurn(first, wA, 'Handed off to Bot B.')
@@ -896,7 +896,7 @@ describe('Nested handoff_to_bot chain lifecycle (#7473)', () => {
     )
     expect(fake.reports.filter((r) => r.sessionId === 'user-restart-ok')).toHaveLength(0)
 
-    await finishTurn(second, wB, 'All 184 files carry valid AGPL headers.')
+    await finishTurn(second, wB, 'All 184 files carry valid headers.')
     await startTurn(second, wA)
     await finishTurn(second, wA, 'Compliance passed: 184 files verified by Bot B.')
     expect(fake.reports.find((r) => r.sessionId === 'user-restart-ok')?.from.handoff).toMatchObject(

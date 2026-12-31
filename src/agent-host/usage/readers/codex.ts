@@ -2,7 +2,7 @@
 // is worked out here, and the history a forked or subagent rollout replays from its parent is
 // left out.
 // Ported from cc-switch, https://github.com/farion1231/cc-switch/blob/7da2553/src-tauri/src/services/session_usage_codex.rs
-// Copyright (c) 2025 Jason Young. MIT License.
+// Copyright (c) 2025 Jason Young.
 
 import { append } from '@shared/append'
 import type { Dirent } from 'node:fs'

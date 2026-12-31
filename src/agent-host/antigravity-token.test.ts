@@ -189,7 +189,6 @@ describe('antigravity native token summary inspection', () => {
       region: 'us',
       user_tier: 'gcp-ge-standard-tier',
       tier_display_name: 'Gemini Enterprise Standard',
-      license_type: 1,
     })
 
     // 1. Unified token alone is recognized with GCP / Enterprise metadata.

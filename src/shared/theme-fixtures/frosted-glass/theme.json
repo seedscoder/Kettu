@@ -3,7 +3,6 @@
   "name": "Frosted Glass",
   "author": "Kettu",
   "version": "1.0.0",
-  "license": "MIT",
   "description": "Translucent alpine glass surfaces with soft backdrop blur and crisp legible contrast.",
   "options": [
     {

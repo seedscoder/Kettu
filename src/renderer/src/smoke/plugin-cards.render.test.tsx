@@ -22,7 +22,6 @@ function makePluginContents(slots: NonNullable<PluginContents['slots']>): Plugin
     author: null,
     homepage: null,
     repository: null,
-    license: null,
     titles: {},
     descriptions: {},
     kettu: null,

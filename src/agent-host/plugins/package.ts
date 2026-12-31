@@ -385,7 +385,6 @@ export function readPackage(files: readonly PackageFile[], appVersion: string): 
     author: manifest.author,
     homepage: manifest.homepage,
     repository: manifest.repository,
-    license: manifest.license,
     titles,
     descriptions,
     ...(category !== null ? { category } : {}),

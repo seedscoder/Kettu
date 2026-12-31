@@ -591,7 +591,6 @@ function contentsOf(value: unknown): PluginContents | null {
     author: nullableText(value.author),
     homepage: nullableText(value.homepage),
     repository: nullableText(value.repository),
-    license: nullableText(value.license),
     titles: texts(value.titles),
     descriptions: texts(value.descriptions),
     ...(category !== null ? { category } : {}),

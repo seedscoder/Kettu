@@ -190,8 +190,7 @@ jobs:
       # the committed ones and warns.
       - name: Update the harness versions
         run: node tools/harnesses/update-versions.mjs
-      # Computer use's driver for the runner's own platform and architecture, before the build
-      # lists its license in the notices.
+      # Computer use's driver for the runner's own platform and architecture.
       - name: Fetch Cua Driver
         run: node tools/install/cua-driver.mjs
       - name: Fetch Remote Desktop's program

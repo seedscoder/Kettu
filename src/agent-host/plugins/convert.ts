@@ -232,7 +232,6 @@ function manifestOf(
     ['author', author ?? undefined],
     ['homepage', str(source.homepage) ?? undefined],
     ['repository', repositoryOf(source.repository) ?? undefined],
-    ['license', str(source.license) ?? undefined],
     ['keywords', keywords.length > 0 ? keywords : undefined],
     ['extensions', { [PLUGIN_NAMESPACE]: { format: 1, ...(title !== null ? { title } : {}) } }],
   ]

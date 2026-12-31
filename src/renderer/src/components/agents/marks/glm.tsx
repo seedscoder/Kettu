@@ -1,4 +1,4 @@
-// GLM Agent mark: ACP Registry, https://github.com/agentclientprotocol/registry (Apache-2.0).
+// GLM Agent mark: ACP Registry, https://github.com/agentclientprotocol/registry.
 export const viewBox = '0 0 16 16'
 
 /** The mark in `currentColor`, as the registry draws it. */

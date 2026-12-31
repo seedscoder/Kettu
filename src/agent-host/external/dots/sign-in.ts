@@ -1,6 +1,6 @@
 // Who is signed in to ChatGPT, read from the Codex program: `codex app-server` holds the sign-in,
 // renews it and hands over the access token, which stays in memory and goes only to chatgpt.com.
-// The requests follow terminal-openai-dot (MIT, Copyright (c) 2026 HanryYu),
+// The requests follow terminal-openai-dot (Copyright (c) 2026 HanryYu),
 // https://github.com/HanryYu/terminal-openai-dot/blob/main/src/cloud-auth.ts
 
 import type { HostedSpawn } from '../../driver'

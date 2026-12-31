@@ -2997,7 +2997,7 @@
     },
     "github": {
       "name": "GitHub",
-      "keywords": "source code repository license issue bug report"
+      "keywords": "source code repository issue bug report"
     },
     "issues": {
       "name": "Bugs and suggestions",

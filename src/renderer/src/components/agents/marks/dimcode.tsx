@@ -1,6 +1,6 @@
 import type { MarkBodyProps } from './index'
 
-// DimCode mark: ACP Registry, https://github.com/agentclientprotocol/registry (Apache-2.0).
+// DimCode mark: ACP Registry, https://github.com/agentclientprotocol/registry.
 // Brand color: https://dimagent.cn/dimagent-favicon.svg.
 export const viewBox = '0 0 16 16'
 

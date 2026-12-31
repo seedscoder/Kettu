@@ -1,8 +1,8 @@
 // @ts-check
 // Fetches Cua Driver's `cua-driver` program, which computer use runs, for one platform and
-// architecture into resources/cua-driver/, with Cua's license and third-party notices for the
-// notices file. Every download is pinned to the release and checked against its SHA-256 before it
-// is used, and nothing downloaded is run. The release run calls it before the build; in a checkout,
+// architecture into resources/cua-driver/. Every download is pinned to the release and
+// checked against its SHA-256 before use. Nothing downloaded is run.
+// The release run calls it before the build; in a checkout,
 // `pnpm fetch:cua-driver`. No dependencies beyond the system's tar, and lipo on macOS.
 //
 // Usage: node tools/install/cua-driver.mjs [--platform darwin|win32|linux] [--arch arm64|x64]
@@ -17,9 +17,6 @@ import { download } from './download.mjs'
 
 const VERSION = '0.79.3'
 const RELEASE = `https://github.com/trycua/cua/releases/download/cua-driver-rs-v${VERSION}`
-/** The commit the release's tag names, for its license files. */
-const COMMIT = 'eef1c31fdd28bd0d842539c8e2a903ccd8b0619c'
-const SOURCE = `https://raw.githubusercontent.com/trycua/cua/${COMMIT}`
 
 /** @type {Record<string, { asset: string, sha256: string, lipo?: string }>} */
 const PROGRAMS = {
@@ -51,19 +48,6 @@ const PROGRAMS = {
     sha256: 'a8d774c838ab3aae1858012cc6c5e22884d52e145801f28f1aa8b15b192bf508',
   },
 }
-
-const NOTICES = [
-  {
-    url: `${SOURCE}/LICENSE.md`,
-    file: 'LICENSE.md',
-    sha256: 'c0779290c1d4783169aa3dbfb55feb505e563ef8a004bbf55298ceffcfbda8d9',
-  },
-  {
-    url: `${SOURCE}/libs/cua-driver/rust/THIRD_PARTY_NOTICES.md`,
-    file: 'THIRD_PARTY_NOTICES.md',
-    sha256: '86c61ad1c9e8067994e6df89e50497dd70b83e8a82fd6d43b2e197814f4bd6fc',
-  },
-]
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const out = join(root, 'resources', 'cua-driver')
@@ -126,10 +110,6 @@ if (
       await copyFile(extracted, target)
     }
     await chmod(target, 0o755)
-    for (const notice of NOTICES) {
-      const { url, file, sha256 } = notice
-      await writeFile(join(out, file), await download(url, { sha256 }))
-    }
     await writeFile(stampFile, stamp)
     console.log(`Fetched Cua Driver ${VERSION} for ${key} into ${out}`)
   } finally {

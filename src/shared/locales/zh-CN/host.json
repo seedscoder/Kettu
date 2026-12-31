@@ -2313,8 +2313,7 @@
         "examples": "examples 必须按语言代码列出请求，每种语言最多 6 句，每句一行、不超过 120 个字符宽（中日韩文字算 2 个）。",
         "locales": "{{field}} 必须按语言代码给出带名称和简介的对象。",
         "localeTag": "{{field}} 不是 BCP 47 语言代码，比如 en 或 zh-CN。",
-        "homepage": "homepage 必须是 https 地址。",
-        "license": "license 必须是 SPDX 标识，比如 MIT。"
+        "homepage": "homepage 必须是 https 地址。"
       },
       "english": {
         "name": "还差英文名称。其他语言都回落到英文，写在 .kettu/listing.json 的 locales.en 里。",

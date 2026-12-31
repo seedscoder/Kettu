@@ -1,8 +1,8 @@
 import type { MigrationSourceId } from '@shared/migration-contract'
 
 // The marks of the tools Kettu imports from, drawn as on their own app icons: white on black.
-// Orca: https://github.com/stablyai/orca (MIT). T3 Code: https://github.com/pingdotgg/t3code (MIT).
-// Paseo: https://github.com/getpaseo/paseo (Apache-2.0). Notices are in agents/marks/LICENSES.txt.
+// Orca: https://github.com/stablyai/orca. T3 Code: https://github.com/pingdotgg/t3code.
+// Paseo: https://github.com/getpaseo/paseo.
 interface Mark {
   viewBox: string
   d: string

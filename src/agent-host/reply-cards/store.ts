@@ -95,7 +95,7 @@ export async function readCard(
   const note = await readFile(path.join(folder, SOURCE_FILE), 'utf8')
     .then((text) => JSON.parse(text) as Partial<SourceNote> | null)
     .catch(() => null)
-  const { version, name, description, locales, use, columns, options, license } = checked.manifest
+  const { version, name, description, locales, use, columns, options } = checked.manifest
   return {
     version,
     name,
@@ -104,7 +104,6 @@ export async function readCard(
     use,
     columns,
     ...(options ? { options } : {}),
-    ...(license ? { license } : {}),
     // A listing may go by another name than its folder says; the block names the listing.
     id: ref.slice(ref.indexOf('/') + 1),
     ref,

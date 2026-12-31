@@ -1,7 +1,7 @@
 # `@kettuai/plugin-api`
 
 TypeScript definitions and a zero-dependency local sandbox test harness for Kettu plugins (API
-version 1), published under the MIT license.
+version 1).
 
 ## Installation
 
@@ -441,9 +441,3 @@ posts the count to a webhook. `pnpm typecheck` checks its script against `index.
 `sample-native/` brings a program of its own: a menu bar item for macOS, built with `build.sh`, that
 shows the sessions that work and answers a permission request. The page on it is
 [`docs/plugin-api/native.md`](../../docs/plugin-api/native.md).
-
-## License
-
-This package (`index.d.ts`, `checks.mjs`, `testing.mjs` and the `testing-*.mjs` files beside it,
-`testing.d.ts`, this README, and the sample) is under the [MIT license](./LICENSE), so any plugin may
-install or copy it freely. The rest of Kettu is under AGPL-3.0.

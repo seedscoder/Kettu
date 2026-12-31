@@ -1,6 +1,6 @@
 import type { MarkBodyProps } from './index'
 
-// Mistral Vibe mark: ACP Registry, https://github.com/agentclientprotocol/registry (Apache-2.0).
+// Mistral Vibe mark: ACP Registry, https://github.com/agentclientprotocol/registry.
 // Brand colors: https://mistral.ai/.
 const PARTS = [
   'M8.8147 5.35803H5.35791V8.46914H8.8147V5.35803Z',

@@ -8,7 +8,6 @@ import apiKettuTools from '../../../packages/plugin-api/kettu-tools.json?raw'
 import apiChecks from '../../../packages/plugin-api/checks.mjs?raw'
 import apiFiles from '../../../packages/plugin-api/files.d.ts?raw'
 import apiTypes from '../../../packages/plugin-api/index.d.ts?raw'
-import apiLicense from '../../../packages/plugin-api/LICENSE?raw'
 import apiTestingTypes from '../../../packages/plugin-api/testing.d.ts?raw'
 import apiTesting from '../../../packages/plugin-api/testing.mjs?raw'
 import apiTestingBackground from '../../../packages/plugin-api/testing-background.mjs?raw'
@@ -45,7 +44,6 @@ export function apiFilesOf(): TemplateFile[] {
     { path: `${API}/testing-sessions.mjs`, text: apiTestingSessions },
     { path: `${API}/testing-tools.mjs`, text: apiTestingTools },
     { path: `${API}/testing.d.ts`, text: apiTestingTypes },
-    { path: `${API}/LICENSE`, text: apiLicense },
   ]
 }
 

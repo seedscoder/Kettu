@@ -1,6 +1,6 @@
 import type { MarkBodyProps } from './index'
 
-// Stakpak mark: ACP Registry, https://github.com/agentclientprotocol/registry (Apache-2.0).
+// Stakpak mark: ACP Registry, https://github.com/agentclientprotocol/registry.
 // Brand color: https://stakpak.dev/main-assets/cropped-favicon-192x192.png.
 const STEP = 'M6.53 4.412h5.883v3.587H9.471v3.588H3.588V7.999H6.53Z'
 

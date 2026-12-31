@@ -110,7 +110,6 @@ const TOP_LEVEL = new Set([
   'author',
   'homepage',
   'repository',
-  'license',
   'keywords',
   'category',
   'locales',
@@ -241,7 +240,6 @@ export interface PluginManifest {
   author: string | null
   homepage: string | null
   repository: string | null
-  license: string | null
   /** Optional top-level category identifier; null when undeclared. */
   category: string | null
   /** Optional top-level localized metadata map; empty when undeclared. */
@@ -1100,7 +1098,6 @@ export function parseManifest(text: string, appVersion: string): PluginManifest 
     author,
     homepage: optionalText(raw, 'homepage'),
     repository: optionalText(raw, 'repository'),
-    license: optionalText(raw, 'license'),
     category,
     locales,
     i18n,

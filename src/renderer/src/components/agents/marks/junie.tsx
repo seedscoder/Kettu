@@ -1,6 +1,6 @@
 import type { MarkBodyProps } from './index'
 
-// Junie mark: ACP Registry, https://github.com/agentclientprotocol/registry (Apache-2.0).
+// Junie mark: ACP Registry, https://github.com/agentclientprotocol/registry.
 // Brand color: https://junie.jetbrains.com/favicons/favicon.svg.
 const TAIL =
   'M25 15H35V16.75C35 29 30.5001 35 16.5001 35H15V25H16.5001C22.6251 25 25 22.875 25 16.75V15Z'

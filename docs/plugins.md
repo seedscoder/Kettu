@@ -2,7 +2,7 @@
 
 This reference documents Kettu's plugin architecture, package format, manifest contract, permission model, QuickJS sandbox quotas, declarative UI primitives, pluggable backends, and programs that run outside the sandbox.
 
-- TypeScript definitions for plugin scripts and manifests live in [`packages/plugin-api/index.d.ts`](../packages/plugin-api/index.d.ts) and `files.d.ts` beside it (MIT-licensed so plugin repositories may copy them directly).
+- TypeScript definitions for plugin scripts and manifests live in [`packages/plugin-api/index.d.ts`](../packages/plugin-api/index.d.ts) and `files.d.ts` beside it.
 - What each part of the API does, with an example for every call and event, is under [`docs/plugin-api/`](./plugin-api/README.md).
 - A minimal working example lives in [`packages/plugin-api/sample/`](../packages/plugin-api/sample/), a Bot channel in [`packages/plugin-api/sample-channel/`](../packages/plugin-api/sample-channel/), and a plugin with a program of its own in [`packages/plugin-api/sample-native/`](../packages/plugin-api/sample-native/).
 - Theme tokens and DOM selectors for bundled themes are documented in [`docs/themes.md`](./themes.md).
@@ -65,7 +65,6 @@ A value of `env` or `headers` may name one of the plugin's own `secret` settings
 | `author`      | `{ name?, email?, url? }`   | Author metadata                                                                                           |
 | `homepage`    | `string`                    | Project homepage URL                                                                                      |
 | `repository`  | `string`                    | Source repository URL                                                                                     |
-| `license`     | `string`                    | SPDX license identifier                                                                                   |
 | `keywords`    | `string[]`                  | Discovery keywords                                                                                        |
 | `category`    | `string`                    | Optional catalog category (`bots`, `notifications`, `devtools`, `productivity`, `integration`, `desktop`) |
 | `locales`     | `Record<lang, LocaleEntry>` | Optional BCP-47 localized metadata (`name`, `title`, `description`, `summary`, `about`; up to 12 locales) |

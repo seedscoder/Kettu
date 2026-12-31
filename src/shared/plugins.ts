@@ -355,7 +355,6 @@ export interface PluginContents extends DeclaredSettings {
   author: string | null
   homepage: string | null
   repository: string | null
-  license: string | null
   /** The `sh.kettu` entry's titles and descriptions by language; empty without any. */
   titles: PluginTexts
   descriptions: PluginTexts

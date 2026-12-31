@@ -99,16 +99,12 @@ describe('publishLeft', () => {
     ])
   })
 
-  it('blocks a missing license only where others get the thing', () => {
+  it('accepts a complete listing with no missing fields', () => {
     const en: ListingText = {
       original: 'en',
       texts: { en: { name: 'x', description: 'y', origin: 'original' } },
     }
-    const ids = (more: Partial<LeftInput>) =>
-      publishLeft(input(en, more)).blocking.map((item) => item.id)
-    expect(ids({ licenseRequired: true, license: null })).toEqual(['license'])
-    expect(ids({ licenseRequired: true, license: 'MIT' })).toEqual([])
-    expect(ids({ license: null })).toEqual([])
+    expect(publishLeft(input(en, {})).blocking).toEqual([])
   })
 
   it('only suggests the README, and leaves other languages to the Marketplace', () => {
@@ -220,19 +216,17 @@ describe('a listing that follows its repository', () => {
     description: 'Tidies notes.',
     language: 'en',
     about: 'Old words.',
-    license: 'MIT',
     locales: {
       'zh-CN': { name: '整理', description: '我写的。', origin: 'author' },
       ja: { description: '機械', origin: 'machine' },
     },
-    pins: ['name', 'locales.zh-CN.description', 'license'],
+    pins: ['name', 'locales.zh-CN.description'],
   } as unknown as MineListing
   const given = {
     about: 'New words.',
     readmes: { 'zh-CN': '新的说明' },
     listing: {
       language: 'en',
-      license: 'ISC',
       homepage: 'https://kit.example',
       category: 'dev',
       locales: { 'zh-CN': { name: '整理笔记', description: '仓库写的。' } },
@@ -245,7 +239,6 @@ describe('a listing that follows its repository', () => {
       name: 'Tidy',
       description: 'New line.',
       about: 'New words.',
-      license: 'MIT',
       homepage: 'https://kit.example',
       categories: ['dev'],
     })

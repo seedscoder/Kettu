@@ -1,7 +1,7 @@
 // The prompt Codex gives a model it has no metadata for, without the section on its plan tool, which
 // it leaves out itself while that tool is off. Codex takes no catalog entry without a prompt and has
 // no command that prints this one.
-// Copied from Codex 0.179.0 (Apache-2.0, Copyright 2025 OpenAI):
+// Copied from Codex 0.179.0 (Copyright 2025 OpenAI):
 // https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/models-manager/prompt.md
 
 export const UNKNOWN_MODEL_PROMPT = `You are a coding agent running in the Codex CLI, a terminal-based coding assistant. Codex CLI is an open source project led by OpenAI. You are expected to be precise, safe, and helpful.
@@ -74,7 +74,7 @@ If completing the user's task requires writing or modifying files, your code and
 - Update documentation as necessary.
 - Keep changes consistent with the style of the existing codebase. Changes should be minimal and focused on the task.
 - Use \`git log\` and \`git blame\` to search the history of the codebase if additional context is required.
-- NEVER add copyright or license headers unless specifically requested.
+- NEVER add copyright headers unless specifically requested.
 - Do not waste tokens by re-reading files after calling \`apply_patch\` on them. The tool call will fail if it didn't work. The same goes for making folders, deleting folders, etc.
 - Do not \`git commit\` your changes or create new git branches unless explicitly requested.
 - Do not add inline comments within code unless explicitly requested.

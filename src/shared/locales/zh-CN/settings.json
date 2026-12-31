@@ -2975,7 +2975,7 @@
     },
     "github": {
       "name": "GitHub",
-      "keywords": "源代码 仓库 许可证 反馈 问题 source code repository license issue bug"
+      "keywords": "源代码 仓库 反馈 问题 source code repository issue bug"
     },
     "issues": {
       "name": "问题和建议",

@@ -147,9 +147,7 @@ export async function packageDaemon({
     const ptyOut = path.join(dir, 'daemon', 'node_modules', 'node-pty')
     must(path.join(pty, 'build', 'Release', 'pty.node'), "node-pty's binary")
     await mkdir(path.join(ptyOut, 'build', 'Release'), { recursive: true })
-    for (const file of ['package.json', 'LICENSE']) {
-      await copyFile(path.join(pty, file), path.join(ptyOut, file))
-    }
+    await copyFile(path.join(pty, 'package.json'), path.join(ptyOut, 'package.json'))
     await cp(path.join(pty, 'lib'), path.join(ptyOut, 'lib'), {
       recursive: true,
       filter: (source) => !/\.(test\.js|map)$/.test(source),
@@ -213,15 +211,12 @@ export async function packageDaemon({
 
     const nodeDir = node ?? (await downloadNode(platform, arch, stage))
     must(path.join(nodeDir, 'bin', 'node'), 'Node.js')
-    must(path.join(nodeDir, 'LICENSE'), "Node.js's license")
     await mkdir(path.join(dir, 'node', 'bin'), { recursive: true })
     await cp(path.join(nodeDir, 'bin', 'node'), path.join(dir, 'node', 'bin', 'node'))
-    await copyFile(path.join(nodeDir, 'LICENSE'), path.join(dir, 'node', 'LICENSE'))
 
     await mkdir(path.join(dir, 'bin'))
     await copyFile(path.join(ROOT, 'tools', 'daemon', 'kettu.sh'), path.join(dir, 'bin', 'kettu'))
     await chmod(path.join(dir, 'bin', 'kettu'), 0o755)
-    await copyFile(path.join(root, 'LICENSE'), path.join(dir, 'LICENSE'))
 
     await mkdir(out, { recursive: true })
     const archive = path.join(out, `${name}.tar.gz`)

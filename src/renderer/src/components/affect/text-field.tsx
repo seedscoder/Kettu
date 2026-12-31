@@ -1,4 +1,3 @@
-// affectUI - licensed under https://www.affectui.com/license, not under this project's open-source license.
 "use client";
 
 import { useEffect, useId, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
@@ -286,7 +285,7 @@ const FRAME = {
 /** Text or an element – not true, false, null or an empty string */
 const shows = (v: ReactNode) => v != null && typeof v !== "boolean" && v !== "";
 
-/* Icons: Hugeicons Free (MIT), drawn at 16px */
+/* Icons: Hugeicons Free, drawn at 16px */
 function ClearIcon() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">

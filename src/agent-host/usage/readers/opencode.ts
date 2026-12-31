@@ -1,7 +1,7 @@
 // OpenCode's usage from its SQLite database, opened read-only while OpenCode may be writing it:
 // one row per completed assistant or compaction message.
 // Ported from cc-switch, https://github.com/farion1231/cc-switch/blob/7da2553/src-tauri/src/services/session_usage_opencode.rs
-// Copyright (c) 2025 Jason Young. MIT License.
+// Copyright (c) 2025 Jason Young.
 
 import type { BigIntStats } from 'node:fs'
 import { stat } from 'node:fs/promises'

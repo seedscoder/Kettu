@@ -2112,7 +2112,7 @@
       "identityNote": "用来分清不同账号，以后能改",
       "color": "标识色",
       "program": "连接程序",
-      "programNote": "mused {{version}}，开源（MIT）",
+      "programNote": "mused {{version}}，开源",
       "programReady": "已装好",
       "programLater": "登录时下载，4 MB",
       "programNone": "这台电脑用不了",
@@ -2276,7 +2276,7 @@
         "dots": "Codex 的 ChatGPT 登录"
       },
       "throughNote": {
-        "muse": "开源（MIT），运行在 {{host}} 上，随 Kettu 一起更新",
+        "muse": "开源，运行在 {{host}} 上，随 Kettu 一起更新",
         "cue": "用你生成的 key，存在 {{host}} 的钥匙串里",
         "dots": "实验功能，OpenAI 改版后可能用不了"
       },

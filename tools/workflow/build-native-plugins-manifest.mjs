@@ -233,7 +233,6 @@ export function buildAndSignNativePluginsManifest(options) {
       maxProtocolVersion: islandProtocol,
       signature: binarySignature.toString('base64'),
       signingIdentity: options.signingIdentity ?? DEFAULT_SIGNING_IDENTITY,
-      license: 'AGPL-3.0',
       notarized: options.notarized ?? true,
       locales: {
         en: {
@@ -294,7 +293,6 @@ export function buildAndSignNativePluginsManifest(options) {
       ...(typeof meta.signingIdentity === 'string' && meta.signingIdentity.trim()
         ? { signingIdentity: meta.signingIdentity.trim() }
         : {}),
-      license: 'AGPL-3.0',
       notarized: platform === 'darwin' && meta.notarized === true,
       locales: {
         en: {

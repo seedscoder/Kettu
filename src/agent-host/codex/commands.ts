@@ -1,6 +1,6 @@
 // Codex's slash commands, which run through app-server's own methods instead of going to the model
 // as text, named as codex-acp named them, and the answers of the ones that start no turn.
-// The answers' formats are adapted from codex-acp 2.2.2 (Apache-2.0, Copyright 2025 JetBrains
+// The answers' formats are adapted from codex-acp 2.2.2 (Copyright 2025 JetBrains
 // s.r.o.): https://github.com/agentclientprotocol/codex-acp
 
 import type { AgentAccount, PlanLimit } from '@shared/agent-host'

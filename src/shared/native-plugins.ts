@@ -100,8 +100,6 @@ export interface NativePluginManifestEntry {
   signature?: string
   /** Optional code-signing identity label. */
   signingIdentity?: string
-  /** Optional open-source license identifier such as `AGPL-3.0`. */
-  license?: string
   /** Whether the binary is OS-notarized (for example Apple Notarized). */
   notarized?: boolean
   /** Localized title, description, and summary keyed by language tag. */

@@ -18,8 +18,8 @@ import {
   webCryptoPrimitives,
   type Primitives,
 } from './primitives'
-// Cacophony's test vectors (https://github.com/haskell-cryptography/cacophony, vectors/,
-// public domain), only the two protocols the channel runs.
+// Cacophony's test vectors (https://github.com/haskell-cryptography/cacophony, vectors/),
+// only the two protocols the channel runs.
 import vectorFile from './noise-vectors.json'
 
 interface Vector {

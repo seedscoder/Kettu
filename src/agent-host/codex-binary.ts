@@ -2,7 +2,7 @@
 // of through npm's `codex.js`, a Node.js process of its own (34 to 46 MB) that only finds the
 // binary and forwards signals to it. The variables `codex.js` sets go along, so Codex still knows
 // it was installed by npm.
-// Lookup after @openai/codex 0.166.0's bin/codex.js (Apache-2.0, Copyright OpenAI):
+// Lookup after @openai/codex 0.166.0's bin/codex.js (Copyright OpenAI):
 // https://github.com/openai/codex/blob/main/codex-cli/bin/codex.js
 
 import path from 'node:path'

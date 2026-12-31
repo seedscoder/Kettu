@@ -10,7 +10,6 @@ import {
   LISTING_DESCRIPTION_CHARS,
   LISTING_ID,
   DRAFT_ABOUT_CHARS,
-  LICENSE_ID,
   LISTING_CATEGORIES_MAX,
   LISTING_EXAMPLES_MAX,
   LISTING_SCREENSHOTS,
@@ -770,7 +769,6 @@ function listingExtras(o: Fields): {
   language?: string
   examples?: string[]
   homepage?: string | null
-  license?: string | null
 } {
   const out: ReturnType<typeof listingExtras> = {}
   if (o.categories !== undefined) {
@@ -811,13 +809,6 @@ function listingExtras(o: Fields): {
       throw invalidParams('homepage must be an https address')
     }
     out.homepage = o.homepage
-  }
-  if (o.license === null) out.license = null
-  else if (o.license !== undefined) {
-    if (typeof o.license !== 'string' || !LICENSE_ID.test(o.license)) {
-      throw invalidParams('license must be an SPDX identifier such as MIT')
-    }
-    out.license = o.license
   }
   return out
 }

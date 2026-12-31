@@ -33,7 +33,7 @@ Bug reports, feature ideas and, since v0.2, pull requests are welcome, and accep
    For UI changes, verify both light and dark themes and attach screenshots in the PR description.
 
 4. Open a pull request targeting **`dev`** (never `main`; `main` only receives release promotions from `dev`). Use an English Conventional Commits 1.0.0 PR title (e.g. `fix(sidebar): keep pinned group collapsed on restart`) because squash merge turns it into the commit message.
-5. **Sign the CLA**: every author of the pull request must sign the [KettuAI Contributor License Agreement (CLA)](https://github.com/KettuAI/.github/blob/main/CLA.md) before it can merge. Read it, then post this exact sentence as a comment on your pull request: `I have read the CLA Document and I hereby sign the CLA`. Once per repository is enough until a new version of the CLA is published.
+5. **Sign the CLA**: every author of the pull request must sign the [KettuAI CLA](https://github.com/KettuAI/.github/blob/main/CLA.md) before it can merge. Read it, then post this exact sentence as a comment on your pull request: `I have read the CLA Document and I hereby sign the CLA`. Once per repository is enough until a new version of the CLA is published.
 6. **Review and merge**: CI runs from forks start once the maintainer allows them. After the review described [below](#how-pull-requests-are-reviewed), the pull request is squash-merged into `dev`. New commits are reviewed again.
 
 ### Review requirements (mandatory for community PRs)
@@ -49,7 +49,7 @@ To make end-to-end review fast and actionable, every pull request must include:
 2. **Two reviews that agree**: each one reads the whole change, and one approval is never enough. For now both are automated reviews run by the project; reviewers from the community take this over as they join. Fix or answer each comment.
 3. **Who decides**:
    - **Interface changes** are also looked at by the maintainer (`@Amigoer`), from the Before and After pictures.
-   - **Workflows, dependencies, signing and updates, permissions, remote access, and licenses** are also approved by the maintainer.
+   - **Workflows, dependencies, signing and updates, permissions, and remote access** are also approved by the maintainer.
    - **Everything else**, such as a bug fix or an approved feature that changes nothing users see, merges once both reviews agree and CI is green.
 
 A pull request merges only when the CLA is signed, every check is green, and every review conversation is resolved. Pull requests merge into `dev`; only the maintainer merges into `main` and releases.
@@ -66,10 +66,9 @@ You are welcome to use Kettu or any coding assistant while working on a contribu
 - Unverified, noisy, or bulk-generated pull requests that ignore repository conventions will be closed.
 - Keep commit messages, PR descriptions, and code comments concise, factual, and free of tool-generated attribution trailers.
 
-### Licensing, dependencies, and trademarks
+### Dependencies and trademarks
 
-- **License & CLA**: this repository is licensed under [AGPL-3.0](./LICENSE) with the [additional permission](./LICENSE-EXCEPTION) for affectUI (`packages/plugin-api` is under [MIT](./packages/plugin-api/LICENSE)). Contributors retain copyright to their work and grant the rights described in the [KettuAI CLA](https://github.com/KettuAI/.github/blob/main/CLA.md).
-- **Third-party code & dependencies**: never add a third-party dependency without maintainer approval in an issue first. Only permissive commercial-compatible licenses (MIT, Apache-2.0, BSD, ISC) are accepted for new dependencies or adapted code; never copy GPL/AGPL or unlicensed code from external projects. Do not modify files under `src/renderer/src/components/affect/` without checking `LICENSE-EXCEPTION`.
+- **Third-party code & dependencies**: never add a third-party dependency without maintainer approval in an issue first.
 - **Trademarks**: the Kettu name, logo, and official brand assets belong to KettuAI. Redistributed or modified builds must not impersonate official Kettu releases.
 
 ## Run from source

@@ -2,7 +2,7 @@
 // standard 5-hour, weekly and monthly windows and the extra usage balance. Only a key in
 // `FACTORY_API_KEY` is used; Droid's own sign-in is encrypted or in the system keychain.
 // Follows Magpie, https://github.com/yetone/magpie/blob/3b643f3/internal/provider/factory_usage.go
-// Copyright (c) 2026 yetone. MIT License.
+// Copyright (c) 2026 yetone.
 
 import type { PlanLimit } from '@shared/agent-host'
 import { t } from '../i18n'

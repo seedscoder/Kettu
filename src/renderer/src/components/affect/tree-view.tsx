@@ -1,4 +1,3 @@
-// affectUI - licensed under https://www.affectui.com/license, not under this project's open-source license.
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
@@ -344,7 +343,7 @@ function normalize(items: TreeNode[]) {
   return { roots: walk(items, 0, null), byId };
 }
 
-/* Chevron – Hugeicons Free (MIT, © Hugeicons, hugeicons.com), ArrowRight01 */
+/* Chevron – Hugeicons Free (© Hugeicons, hugeicons.com), ArrowRight01 */
 const Chevron = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M9 6c0 0 6 4.42 6 6s-6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

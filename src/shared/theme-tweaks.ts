@@ -288,7 +288,6 @@ export interface ThemePackageExportMetadata {
   name: string
   author?: string
   version?: string
-  license?: string
   description?: string
 }
 
@@ -314,7 +313,6 @@ export type ThemePackageExportResult =
 
 const MAX_NAME = 64
 const MAX_COLOR = 100
-const MAX_LICENSE = 64
 const MAX_DESCRIPTION = 280
 const MAX_FONT_FACES = 16
 const MAX_ICON_MAP = 256
@@ -1530,7 +1528,6 @@ function applyThemePatchLayer(base: Theme | null, patch: ThemeTweak): Theme {
     name: base?.name ?? 'Kettu',
     ...(base?.author ? { author: base.author } : {}),
     ...(base?.version ? { version: base.version } : {}),
-    ...(base?.license ? { license: base.license } : {}),
     ...(base?.description ? { description: base.description } : {}),
     ...(base?.preview ? { preview: base.preview } : {}),
     ...(base?.previews ? { previews: base.previews } : {}),
@@ -1897,18 +1894,6 @@ export function buildMergedThemePackage(input: BuildMergedThemePackageInput): Th
     version = checked
   }
 
-  let license: string | undefined
-  if (input.metadata.license !== undefined && input.metadata.license.trim().length > 0) {
-    const checked = plainText(input.metadata.license, MAX_LICENSE)
-    if (checked === null) {
-      return {
-        ok: false,
-        error: { code: 'invalid-field', path: 'license', file: 'theme.json', line: 1 },
-      }
-    }
-    license = checked
-  }
-
   let description: string | undefined
   if (input.metadata.description !== undefined && input.metadata.description.trim().length > 0) {
     const checked = plainText(input.metadata.description, MAX_DESCRIPTION)
@@ -1936,8 +1921,6 @@ export function buildMergedThemePackage(input: BuildMergedThemePackageInput): Th
   else delete exportedTheme.author
   if (version) exportedTheme.version = version
   else delete exportedTheme.version
-  if (license) exportedTheme.license = license
-  else delete exportedTheme.license
   if (description) exportedTheme.description = description
   else delete exportedTheme.description
 

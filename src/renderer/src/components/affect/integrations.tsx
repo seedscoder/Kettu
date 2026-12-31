@@ -1,11 +1,10 @@
-// affectUI - licensed under https://www.affectui.com/license, not under this project's open-source license.
 "use client";
 
 /*
  * Integrations – a directory of tools to connect, in a single file.
  * Tabs, search and a request button in a bar that stays at the top while the list scrolls away under a soft fade;
  * sections of integrations in two columns, each with brand mark, name, description and an add button.
- * Sits in the affectUI App Shell; icons from the Hugeicons free set, brand marks from Simple Icons (CC0).
+ * Sits in the affectUI App Shell; icons from the Hugeicons free set, brand marks from Simple Icons.
  */
 
 import { ArrowRight01Icon, CheckmarkBadge01Icon, PlusSignIcon, Tick02Icon } from "@hugeicons/core-free-icons";
@@ -15,7 +14,7 @@ import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AppShell, EmptyState, Icon, Popover, SearchField, Tabs, useToast, type AppShellProps } from "./app-shell";
 import { activeElementInRoot, deepActiveElement } from "../../lib/affect-popover";
 
-/* Integrations with real brand marks (Simple Icons, CC0) */
+/* Integrations with real brand marks (Simple Icons) */
 export type App = {
   id: string;
   name: string;

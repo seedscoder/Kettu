@@ -27,7 +27,6 @@ const PLUGIN = {
   name: 'issue-kit',
   version: '1.2.0',
   description: 'Reads issues.',
-  license: 'Apache-2.0',
   homepage: 'https://kit.example',
   keywords: ['git', 'issues'],
   extensions: { 'sh.kettu': { format: 1, title: 'Issue Kit' } },
@@ -65,8 +64,6 @@ const WORKFLOW = [
   '      - name: Done',
   '        end: done',
 ].join('\n')
-const MIT =
-  'MIT License\n\nPermission is hereby granted, free of charge, to any person obtaining a copy'
 
 type Files = Record<string, string | Buffer>
 
@@ -91,7 +88,6 @@ function fakeGithub(files: Files, options: { limited?: boolean; commit?: string 
         description: 'A kit from GitHub.',
         homepage: 'https://ada.example',
         topics: ['unrelated', 'kubernetes'],
-        license: { spdx_id: 'ISC' },
       })
     }
     if (input === 'https://api.github.com/repos/ada/kit/releases/tags/v3.1.0') {
@@ -266,7 +262,6 @@ describe('the fields of an item', () => {
     const listing = {
       name: 'Tidy',
       description: 'Tidies.',
-      license: 'MIT',
       category: 'design',
       homepage: 'https://own.example',
       examples: { en: ['Tidy my notes'] },
@@ -277,17 +272,15 @@ describe('the fields of an item', () => {
       origins,
       listing: facts,
     } = await plan({
-      'SKILL.md': SKILL.replace('---\n\n', 'license: ISC\n---\n\n'),
+      'SKILL.md': SKILL,
       '.kettu/listing.json': JSON.stringify(listing),
-      LICENSE: MIT,
     })
     expect(ask?.item).toMatchObject({ name: 'Tidy', description: 'Tidies.' })
-    expect(facts).toMatchObject({ license: 'MIT', category: 'design', homepage: listing.homepage })
+    expect(facts).toMatchObject({ category: 'design', homepage: listing.homepage })
     const file = { file: '.kettu/listing.json' }
     expect(origins).toMatchObject({
       name: file,
       description: file,
-      license: file,
       category: file,
       homepage: file,
       examples: file,
@@ -302,12 +295,10 @@ describe('the fields of an item', () => {
       'skills/tidy/.kettu/screenshots/10.png': 'x',
       'README.md': '# Kit\n\n![shot](docs/a.png) See [how](docs/how.md).\n',
       'README.zh-CN.md': '[说明](docs/how.md)\n',
-      LICENSE: MIT,
     })
     expect(ask?.item).toMatchObject({ name: 'Tidy notes', description: 'Tidies notes.' })
     expect(listing).toMatchObject({
       language: 'en',
-      license: 'MIT',
       homepage: 'https://ada.example',
       category: 'cloud',
       screenshots: ['.kettu/screenshots/2.png', '.kettu/screenshots/10.png'],
@@ -317,7 +308,6 @@ describe('the fields of an item', () => {
       description: { file: 'SKILL.md' },
       readme: { file: 'README.md' },
       readmes: { 'zh-CN': { file: 'README.zh-CN.md' } },
-      license: { file: 'LICENSE' },
       homepage: { repository: true },
       category: { repository: true },
     })
@@ -335,7 +325,6 @@ describe('the fields of an item', () => {
     })
     expect(ask).toMatchObject({ version: '1.2.0', notes: '- Faster' })
     expect(listing).toMatchObject({
-      license: 'Apache-2.0',
       homepage: 'https://kit.example',
       category: 'development',
       tags: ['git', 'issues'],
@@ -343,7 +332,6 @@ describe('the fields of an item', () => {
     const file = { file: 'plugin.json' }
     expect(origins).toMatchObject({
       version: file,
-      license: file,
       homepage: file,
       category: file,
       notes: { file: 'CHANGELOG.md' },
@@ -379,11 +367,10 @@ describe('the fields of an item', () => {
     })
     expect(problems).toEqual([])
     expect(ask).toMatchObject({ version, item: { name: 'Notes' } })
-    expect(listing).toMatchObject({ homepage: 'https://notes.example', license: 'ISC' })
+    expect(listing).toMatchObject({ homepage: 'https://notes.example' })
     expect(origins).toMatchObject({
       version: { file: 'server.json' },
       homepage: { file: 'server.json' },
-      license: { repository: true },
     })
     const url = 'https://github.com/ada/kit/releases/tag/v3.1.0'
     const bare = await plan({ 'server.json': JSON.stringify(unversioned) }, url)
@@ -434,13 +421,12 @@ describe('the fields of an item', () => {
 
   it('of a Claude Code plugin, kept for the plugin it converts into', async () => {
     const { publish } = setup({
-      '.claude-plugin/plugin.json': JSON.stringify({ name: 'lint', license: 'MIT' }),
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'lint' }),
     })
     const plan = await publish.plan({ url: 'ada/kit' })
     expect(plan.convertible).toBe('claude-code')
     expect(staging.githubOf(plan.stagedPath!)?.manifest).toMatchObject({
       path: '.claude-plugin/plugin.json',
-      license: 'MIT',
     })
   })
 
@@ -448,7 +434,7 @@ describe('the fields of an item', () => {
     const { publish, sent } = setup({ 'SKILL.md': SKILL }, { limited: true })
     const plan = await publish.plan({ url: 'ada/kit' })
     expect(plan.problems).toEqual([])
-    expect(plan.listing).toMatchObject({ license: null, homepage: null, category: null })
+    expect(plan.listing).toMatchObject({ homepage: null, category: null })
     expect(await sent(plan.stagedPath!)).toMatchObject({ slug: 'tidy-notes', version: '1.0.0' })
     expect(uploads[0]!.files.map((file) => file.path)).toEqual(['SKILL.md'])
     await staging.discard(plan.stagedPath!)
@@ -614,7 +600,7 @@ describe('a listing that follows its repository', () => {
     'SKILL.md': SKILL,
     'README.md': '# Tidy\n\nLong words.\n',
     '.kettu/listing.json': JSON.stringify({
-      license: 'MIT',
+      homepage: 'https://kit.example',
       locales: { 'zh-CN': { name: '整理', description: '整理笔记。' } },
     }),
   }
@@ -748,16 +734,16 @@ describe('a listing that follows its repository', () => {
     })
     await send(plan.stagedPath!, {
       name: 'My name',
-      license: 'ISC',
+      homepage: 'https://mine.example',
       locales: { 'zh-CN': { name: '整理', description: '我写的。' } },
     })
     const [sent] = of('publish-github')
     expect(sent!.manifest).toMatchObject({
       name: 'Tidy notes',
-      license: 'MIT',
+      homepage: 'https://kit.example',
       locales: { 'zh-CN': { name: '整理', description: '整理笔记。' } },
     })
-    expect(of('update')[0]!.change).toEqual({ name: 'My name', license: 'ISC' })
+    expect(of('update')[0]!.change).toEqual({ name: 'My name', homepage: 'https://mine.example' })
     expect(of('text')).toEqual([
       { kind: 'text', id: 'x', locale: 'zh-CN', text: { description: '我写的。' } },
     ])
@@ -782,7 +768,7 @@ describe('a listing that follows its repository', () => {
     expect(of('publish-draft')[0]).toMatchObject({
       id: listing.id,
       draft: 'd1',
-      manifest: { slug: 'old-slug', license: 'MIT' },
+      manifest: { slug: 'old-slug' },
     })
     expect(of('publish')).toHaveLength(0)
   })

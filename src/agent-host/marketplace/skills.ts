@@ -106,7 +106,6 @@ import {
   repositorySkills,
   repositoryUrl,
   skillFields,
-  skillLicense,
   treeFolder,
   treeSkills,
   type NamesBefore,
@@ -1047,7 +1046,6 @@ export class MarketSkillsService {
 
   private async previewSkill(input: string): Promise<LocalSkillPreview> {
     const { folder, files, text, info, copy } = await this.readLocalSkill(input)
-    const license = skillLicense(text, files, null)
     const tools = allowedTools(text)
     const existing = this.deps.settings().find((skill) => skill.name === info.name) ?? null
     let conflict: LocalSkillPreview['conflict'] = null
@@ -1069,7 +1067,6 @@ export class MarketSkillsService {
       ...shownName(info),
       ...(info.name === null ? { needsName: true } : {}),
       description: info.description,
-      license,
       allowedTools: tools,
       skillMd: text,
       files: files
@@ -1576,7 +1573,6 @@ export class MarketSkillsService {
       repository: repositoryUrl(spec),
       path: skill.path,
       version: copy.commit,
-      license: skill.license,
       allowedTools: skill.allowedTools,
       ...(skill.over && { blocked: translate(limitMessage(skill.over, limitsOf(spec))) }),
       ...(skill.size && { size: skill.size }),

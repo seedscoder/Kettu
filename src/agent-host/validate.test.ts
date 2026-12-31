@@ -1121,26 +1121,23 @@ describe('createValidators', () => {
       id,
       change: { name: 'Changelog writer', description: 'One line.', about: '' },
     })
-    // The listing's own fields beyond its text: two categories at most, an SPDX license and an
+    // The listing's own fields beyond its text: two categories at most, an
     // https homepage, examples and screenshots by hash.
     expect(
       update({
         categories: ['development', 'documents'],
-        license: 'MIT',
         homepage: 'https://example.com/pr',
         examples: ['Write the PR description'],
         screenshots: ['b'.repeat(64)],
       }).change,
     ).toEqual({
       categories: ['development', 'documents'],
-      license: 'MIT',
       homepage: 'https://example.com/pr',
       examples: ['Write the PR description'],
       screenshots: ['b'.repeat(64)],
     })
     rejects(() => update({ categories: ['a', 'b', 'c'] }))
     rejects(() => update({ homepage: 'http://example.com' }))
-    rejects(() => update({ license: 'not a license!' }))
     rejects(() => update({ screenshots: ['nope'] }))
     // One language's text, written at once: only the parts given, each within its limit.
     const text = (given: unknown, locale = 'zh-CN') =>

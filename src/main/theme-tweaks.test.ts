@@ -330,7 +330,6 @@ describe('ThemeStore per-theme tweaks', () => {
       name: 'Midnight Kettu',
       author: 'Community',
       version: '1.0.0',
-      license: 'MIT',
       description: 'Exported from tweaked built-in Kettu',
     })
     expect(built.ok).toBe(true)

@@ -184,8 +184,6 @@ export interface RepositoryInfo {
   description: string | null
   homepage: string | null
   topics: string[]
-  /** The SPDX id of the license GitHub found; null for none or one it does not know. */
-  license: string | null
 }
 
 export interface RepositoryRelease {
@@ -197,7 +195,7 @@ const INFO_BYTES = 1024 * 1024
 const filled = (value: unknown): string | null =>
   typeof value === 'string' && value.trim() !== '' ? value.trim() : null
 
-/** A repository's description, homepage, topics and license, in one request of GitHub's API. */
+/** A repository's description, homepage and topics, in one request of GitHub's API. */
 export async function repositoryInfo(
   repository: GithubRepository,
   fetcher: typeof fetch = hostFetch,
@@ -205,14 +203,12 @@ export async function repositoryInfo(
   const answer = parsed(
     await api(repository, '', 'application/vnd.github+json', INFO_BYTES, fetcher),
   )
-  const spdx = filled((answer?.license as { spdx_id?: unknown } | null | undefined)?.spdx_id)
   return {
     description: filled(answer?.description),
     homepage: filled(answer?.homepage),
     topics: Array.isArray(answer?.topics)
       ? answer.topics.filter((topic): topic is string => typeof topic === 'string')
       : [],
-    license: spdx === 'NOASSERTION' ? null : spdx,
   }
 }
 

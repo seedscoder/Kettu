@@ -1,5 +1,5 @@
 // A simulator's frame from serve-sim's description of Xcode's device chrome: which pictures go
-// where, back to front. Layout follows serve-sim's DeviceKitChrome (Apache-2.0, copyright 2026
+// where, back to front. Layout follows serve-sim's DeviceKitChrome (copyright 2026
 // Evan Bacon and Expo):
 // https://github.com/expo/expo-device-hub/blob/main/packages/serve-sim/packages/serve-sim/src/client/components/device-chrome-frame.tsx
 

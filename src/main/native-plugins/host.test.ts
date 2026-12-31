@@ -57,7 +57,6 @@ function createSampleManifestEntry(version = '1.0.0'): NativePluginManifestEntry
     minProtocolVersion: 4,
     maxProtocolVersion: 4,
     signingIdentity: 'KettuAI',
-    license: 'AGPL-3.0',
     notarized: true,
   }
 }

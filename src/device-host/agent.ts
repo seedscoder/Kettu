@@ -1,4 +1,4 @@
-// Agents' actions on devices, carried out by agent-device (MIT): one of its sessions per Kettu
+// Agents' actions on devices, carried out by agent-device: one of its sessions per Kettu
 // session and device, its state in Kettu's data folder, its update notice off. Kettu runs only the
 // commands it builds here from checked arguments.
 

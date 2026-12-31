@@ -157,7 +157,6 @@ export interface ListingOrigins {
   category?: ListingOrigin
   tags?: ListingOrigin
   version?: ListingOrigin
-  license?: ListingOrigin
   homepage?: ListingOrigin
   examples?: ListingOrigin
   screenshots?: ListingOrigin

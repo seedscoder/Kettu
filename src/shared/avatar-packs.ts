@@ -59,7 +59,6 @@ export interface AvatarPackManifest {
   name: string
   description: string
   locales?: Record<string, { name?: string; description?: string }>
-  license?: string
   avatars: AvatarPackAvatar[]
 }
 
@@ -74,7 +73,6 @@ export interface InstalledAvatarPack {
   description: string
   locales?: Record<string, { name?: string; description?: string }>
   version: string
-  license?: string
   source: AvatarPackSource
   avatars: AvatarPackAvatar[]
   states: AvatarPackState[]
@@ -834,21 +832,14 @@ export function validateAvatarPackFiles(
 
   const mimeByPath: Record<string, AvatarPackImageMime> = {}
   for (const [filePath, file] of byPath.entries()) {
-    const lower = filePath.toLowerCase()
-    if (
-      filePath === AVATAR_PACK_MANIFEST ||
-      filePath === LISTING_FILE ||
-      isReadmeFile(filePath) ||
-      lower === 'license' ||
-      lower === 'license.txt'
-    ) {
+    if (filePath === AVATAR_PACK_MANIFEST || filePath === LISTING_FILE || isReadmeFile(filePath)) {
       continue
     }
     if (!filePath.startsWith('assets/')) {
       problems.push({
         path: filePath,
         message:
-          'Avatar pack files other than avatars.json, README.md, README.<lang>.md, LICENSE and ' +
+          'Avatar pack files other than avatars.json, README.md, README.<lang>.md and ' +
           '.kettu/listing.json must live under assets/.',
       })
       continue
@@ -1020,7 +1011,6 @@ export function validateAvatarPackFiles(
   for (const [lang, d] of Object.entries(descRead.locales)) {
     locales[lang] = { ...(locales[lang] ?? {}), description: d }
   }
-  const license = cleanLine(raw.license, 64) ?? undefined
 
   return {
     ok: true,
@@ -1031,7 +1021,6 @@ export function validateAvatarPackFiles(
       name: nameRead.text!,
       description: descRead.text ?? '',
       ...(Object.keys(locales).length > 0 ? { locales } : {}),
-      ...(license ? { license } : {}),
       avatars,
     },
     states: AVATAR_PACK_STATES.filter((s) => stateSet.has(s)),

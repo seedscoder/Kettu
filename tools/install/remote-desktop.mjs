@@ -31,13 +31,6 @@ const PROGRAMS = {
   },
 }
 
-// The licenses of the packages the program is built from. The app's third-party notices carry them.
-const NOTICES = {
-  url: 'https://raw.githubusercontent.com/KettuAI/plugins/478091fa9c824a8f5be77e2cf51cb6cc0f40bce0/remote-desktop/THIRD_PARTY_NOTICES.txt',
-  file: 'THIRD_PARTY_NOTICES.txt',
-  sha256: '96e79c33ac6937cd619a3e22750294018a6dbf8596ccf6582c8bebdbf2c7980f',
-}
-
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const out = join(root, 'resources', 'remote-desktop')
 
@@ -63,14 +56,10 @@ if (!program) {
   console.log(`Remote Desktop's program ${VERSION} for ${key} is already in ${out}`)
 } else {
   const { asset, sha256 } = program
-  const [bytes, notices] = await Promise.all([
-    download(`${RELEASE}/${asset}`, { sha256 }),
-    download(NOTICES.url, { sha256: NOTICES.sha256 }),
-  ])
+  const bytes = await download(`${RELEASE}/${asset}`, { sha256 })
   await rm(out, { recursive: true, force: true })
   await mkdir(out, { recursive: true })
   await writeFile(target, bytes)
-  await writeFile(join(out, NOTICES.file), notices)
   await chmod(target, 0o755)
   await writeFile(stampFile, stamp)
   console.log(`Fetched Remote Desktop's program ${VERSION} for ${key} into ${out}`)

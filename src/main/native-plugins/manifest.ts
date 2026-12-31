@@ -518,7 +518,6 @@ function parseManifestEntry(raw: unknown): NativePluginManifestEntry | null {
     if (typeof raw.signature !== 'string' || !decodeEd25519Signature(raw.signature)) return null
   }
   if (raw.signingIdentity !== undefined && typeof raw.signingIdentity !== 'string') return null
-  if (raw.license !== undefined && typeof raw.license !== 'string') return null
   if (raw.notarized !== undefined && typeof raw.notarized !== 'boolean') return null
   if (raw.headless !== undefined && typeof raw.headless !== 'boolean') return null
   if (raw.streamBus !== undefined && typeof raw.streamBus !== 'boolean') return null
@@ -569,7 +568,6 @@ function parseManifestEntry(raw: unknown): NativePluginManifestEntry | null {
     ...(raw.minKettuVersion !== undefined ? { minKettuVersion: raw.minKettuVersion } : {}),
     ...(raw.signature !== undefined ? { signature: raw.signature } : {}),
     ...(raw.signingIdentity !== undefined ? { signingIdentity: raw.signingIdentity } : {}),
-    ...(raw.license !== undefined ? { license: raw.license } : {}),
     ...(raw.notarized !== undefined ? { notarized: raw.notarized } : {}),
     ...(locales !== undefined ? { locales } : {}),
     ...(releaseNotes !== undefined ? { releaseNotes } : {}),

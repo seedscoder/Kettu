@@ -1264,7 +1264,7 @@ export async function extractGithubThemeFiles(
     }
   }
 
-  // Filter out unrelated repository files (e.g., LICENSE) that `validateThemePackage` rejects, while
+  // Filter out unrelated repository files that `validateThemePackage` rejects, while
   // keeping the theme's own files and its listing text intact for strict validation.
   const themeRelevant = filterThemePackageFiles(rawFiles)
   const checked = validateThemePackage(themeRelevant)

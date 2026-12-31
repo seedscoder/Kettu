@@ -808,7 +808,6 @@ export function createDynamicIslandManifestEntry(
     minProtocolVersion: ISLAND_PROTOCOL,
     maxProtocolVersion: ISLAND_PROTOCOL,
     signingIdentity: 'KettuAI · Team 5PY8L3B2PV',
-    license: 'AGPL-3.0',
     notarized: true,
     locales: {
       en: {

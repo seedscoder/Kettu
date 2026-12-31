@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import type { MarkBodyProps } from './index'
 
-// OMP mark: https://omp.sh/favicon.svg, the logo of can1357/oh-my-pi (MIT), Copyright (c) 2025 Mario Zechner.
+// OMP mark: https://omp.sh/favicon.svg, the logo of can1357/oh-my-pi, Copyright (c) 2025 Mario Zechner.
 const OMP = 'M14 16h36v8H40v32h-8V24h-6v22h-8V24h-4z'
 
 // Cropped from the logo file's wide margin, so it reads as large as the other marks.

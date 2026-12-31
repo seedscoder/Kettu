@@ -1,4 +1,4 @@
-// An iOS simulator through serve-sim (Apache-2.0), run as this host's child on loopback with a
+// An iOS simulator through serve-sim, run as this host's child on loopback with a
 // token of its own: its `stream.avcc` carries the frames, its helper socket the input.
 
 import { spawn, type ChildProcess, type SpawnOptions } from 'node:child_process'

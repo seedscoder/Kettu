@@ -1252,7 +1252,6 @@ function readListing(check: FolderCheck, file: CheckedFile | undefined): void {
     screenshots: folderScreenshots(check.files, listing?.screenshots),
     icon: listing?.icon ?? null,
     homepage: listing?.homepage ?? null,
-    license: listing?.license ?? null,
     readmes: listingReadmes(check.files.map((item) => item.path)),
     missingLanguages: missingListingLanguages(text),
     issues: listingTextIssues(text),

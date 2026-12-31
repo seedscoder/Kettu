@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import type { MarkBodyProps } from './index'
 
-// Nova mark: https://github.com/Compass-Agentic-Platform/nova/blob/main/assets/nova.svg (MIT),
+// Nova mark: https://github.com/Compass-Agentic-Platform/nova/blob/main/assets/nova.svg,
 // Copyright (c) 2026 Compass Agentic Platform.
 export const viewBox = '0 0 24 24'
 

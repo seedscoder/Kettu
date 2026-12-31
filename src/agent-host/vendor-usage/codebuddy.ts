@@ -3,7 +3,7 @@
 // memory for the read-only billing requests and dropped: never kept, refreshed, or logged.
 // Follows CC Switch,
 // https://github.com/farion1231/cc-switch/blob/8cb37ad/src-tauri/src/services/codebuddy_account/quota.rs
-// Copyright (c) 2025 Jason Young. MIT License.
+// Copyright (c) 2025 Jason Young.
 
 import { createHash } from 'node:crypto'
 import { lstat } from 'node:fs/promises'

@@ -7,7 +7,6 @@ import { JsonFile, type LogFn } from '../storage'
 import type { CatalogEntry, SkillRepositorySpec } from './skill-catalog'
 
 const MAX_PATH = 512
-const MAX_LICENSE = 512
 const MAX_TOOLS = 64
 const MAX_TOOL = 200
 const NAMING = 3
@@ -50,7 +49,7 @@ export const isText = (value: unknown, max: number): value is string =>
   typeof value === 'string' && value.length <= max && !/\p{Cc}/u.test(value)
 
 export const SKILLS_CATALOG_MIGRATIONS = {
-  // Version 1 kept Anthropic's repository alone, without licenses or tools: its copy stays listed,
+  // Version 1 kept Anthropic's repository alone, without tools: its copy stays listed,
   // and with no commit the next read downloads it again.
   1: (data: Record<string, unknown>): Record<string, unknown> => ({
     repositories: {
@@ -62,7 +61,7 @@ export const SKILLS_CATALOG_MIGRATIONS = {
         skills: Array.isArray(data.skills)
           ? data.skills.map((item: unknown) =>
               isRecord(item)
-                ? { ...item, path: `skills/${String(item.name)}`, license: null, allowedTools: [] }
+                ? { ...item, path: `skills/${String(item.name)}`, allowedTools: [] }
                 : item,
             )
           : data.skills,
@@ -86,11 +85,11 @@ function parseCopy(raw: unknown): RepositoryCopy | string {
   if (!Array.isArray(skills)) return 'skills is not a list'
   const kept = skills.flatMap((item: unknown): CatalogEntry[] => {
     if (!isRecord(item)) return []
-    const { name, description, path: folder, license, allowedTools, over, size } = item
+    const { name, description, path: folder, allowedTools, over, size } = item
     if (typeof name !== 'string' || !SKILL_NAME.test(name) || typeof description !== 'string') {
       return []
     }
-    if (!isText(folder, MAX_PATH) || (license !== null && !isText(license, MAX_LICENSE))) return []
+    if (!isText(folder, MAX_PATH)) return []
     if (!Array.isArray(allowedTools) || allowedTools.length > MAX_TOOLS) return []
     if (!allowedTools.every((tool) => isText(tool, MAX_TOOL))) return []
     return [
@@ -98,7 +97,6 @@ function parseCopy(raw: unknown): RepositoryCopy | string {
         name,
         description,
         path: folder,
-        license,
         allowedTools: allowedTools as string[],
         ...((over === 'files' || over === 'bytes') && { over }),
         ...(isSkillSize(size) && { size: { files: size.files, bytes: size.bytes } }),

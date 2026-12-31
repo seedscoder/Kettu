@@ -49,7 +49,6 @@ function makeSamplePlugin(overrides: Partial<InstalledKettuPlugin> = {}): Instal
       author: 'Tester',
       homepage: null,
       repository: null,
-      license: 'MIT',
       titles: {},
       descriptions: {},
       kettu: null,

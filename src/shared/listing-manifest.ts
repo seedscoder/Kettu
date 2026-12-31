@@ -43,7 +43,6 @@ export interface ListingManifest {
   /** Name and one line by language: `{ "zh-CN": { "name": "…", "description": "…" } }`. */
   locales?: Record<string, { name?: string; description?: string }>
   homepage?: string
-  license?: string
 }
 
 /** Why a field of `.kettu/listing.json` does not read, for the interface to say in its language. */
@@ -61,7 +60,6 @@ export type ListingManifestCode =
   | 'locales'
   | 'localeTag'
   | 'homepage'
-  | 'license'
 
 export interface ListingManifestProblem {
   /** The field, such as `locales.zh-CN.name`; empty for the file as a whole. */
@@ -88,7 +86,6 @@ const KNOWN = new Set([
   'examples',
   'locales',
   'homepage',
-  'license',
 ])
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -362,16 +359,6 @@ export function parseListingManifest(source: string): ListingManifestRead {
         message: '`homepage` must be an https address.',
       })
   }
-  if (raw.license !== undefined) {
-    const license = line(raw.license, 64)
-    if (license) manifest.license = license
-    else
-      problems.push({
-        field: 'license',
-        code: 'license',
-        message: '`license` must be an SPDX identifier.',
-      })
-  }
   return { manifest, problems }
 }
 
@@ -446,7 +433,6 @@ export interface ListingFacts {
   /** The icon `.kettu/listing.json` names; null when it names none. */
   icon: string | null
   homepage: string | null
-  license: string | null
   readmes: ListingReadmes
   /**
    * The interface languages the folder gives no name or one line in. The Marketplace fills them

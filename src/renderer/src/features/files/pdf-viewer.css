@@ -1,6 +1,6 @@
 /* The parts of PDF.js's viewer styles the Files pane needs, scoped to .kp-pdf so nothing else is
    restyled; pages, the text layer and links, adapted from pdfjs-dist's web/pdf_viewer.css
-   (Apache-2.0, Mozilla Foundation). Forms, editing and XFA are never drawn, so they have none. */
+   (Mozilla Foundation). Forms, editing and XFA are never drawn, so they have none. */
 .kp-pdf__scroll {
   position: absolute;
   inset: 0;

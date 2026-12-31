@@ -1617,7 +1617,6 @@ const SAFE_PKG_MANAGER_SUBCOMMANDS: ReadonlySet<string> = new Set([
   'view',
   'info',
   'explain',
-  'licenses',
   'help',
   '--version',
   '-v',

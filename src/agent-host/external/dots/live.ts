@@ -1,6 +1,6 @@
 // Whether the dot works on something right now, which its room's history does not say. ChatGPT
 // tells it over a socket, once a stream of the room is open. Opening one sends no message. The
-// protocol follows terminal-openai-dot (MIT, Copyright (c) 2026 HanryYu),
+// protocol follows terminal-openai-dot (Copyright (c) 2026 HanryYu),
 // https://github.com/HanryYu/terminal-openai-dot/blob/main/src/cloud-live.ts
 
 import type WebSocket from 'ws'

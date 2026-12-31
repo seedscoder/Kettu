@@ -20,15 +20,8 @@ import { useKindName } from './publish-sources'
 import { knownSession, openKnownSession } from './published-model'
 import { CompareShelf, ThemeChecksShelf, UploadsDialog } from './publish-draft-parts'
 import { useLeftRows } from './publish-left'
-import {
-  AddMore,
-  CategoryPick,
-  ExamplesShelf,
-  LicensePick,
-  RefusedHere,
-  WebsiteFact,
-} from './publish-extras'
-import { licenseName, splitReason } from './publish-words'
+import { AddMore, CategoryPick, ExamplesShelf, RefusedHere, WebsiteFact } from './publish-extras'
+import { splitReason } from './publish-words'
 import type { PublishFlow } from './publish-flow'
 import { languageName } from './publish-language'
 import {
@@ -56,7 +49,6 @@ export function DraftPage({ review, flow }: { review: PublishReview; flow: Publi
   const kindName = useKindName()
   const maker = useMyMaker()
   const [categoryOpen, setCategoryOpen] = useState(false)
-  const [licenseOpen, setLicenseOpen] = useState(false)
   const [websiteOpen, setWebsiteOpen] = useState(false)
   const [filesOpen, setFilesOpen] = useState(false)
   const [exampleAt, setExampleAt] = useState<number | null>(null)
@@ -65,10 +57,6 @@ export function DraftPage({ review, flow }: { review: PublishReview; flow: Publi
     pickCategory: () => {
       review.setMode('edit')
       setCategoryOpen(true)
-    },
-    pickLicense: () => {
-      review.setMode('edit')
-      setLicenseOpen(true)
     },
   })
   const { ask, plan, text, listing, mode, newVersion, refusal, shownLanguage, isOriginal } = review
@@ -155,26 +143,6 @@ export function DraftPage({ review, flow }: { review: PublishReview; flow: Publi
       onClick: () => setFilesOpen(true),
     },
     versionFact(t, ask.version),
-    review.textApi &&
-      (edit
-        ? {
-            label: t('marketplace:market.facts.license'),
-            value: (
-              <LicensePick
-                value={review.license}
-                needed={review.licenseNeeded}
-                open={licenseOpen}
-                onOpenChange={setLicenseOpen}
-                onChange={(next) => review.setLink('license', next)}
-              />
-            ),
-          }
-        : review.license
-          ? {
-              label: t('marketplace:market.facts.license'),
-              value: licenseName(review.license),
-            }
-          : null),
     edit &&
       (review.categoryRequired || review.categories.length > 0) && {
         label: t('marketplace:publishPage.block.category'),
@@ -198,7 +166,7 @@ export function DraftPage({ review, flow }: { review: PublishReview; flow: Publi
                 value={review.homepage}
                 writing={websiteOpen}
                 onWriting={setWebsiteOpen}
-                onChange={(next) => review.setLink('homepage', next)}
+                onChange={review.setHomepage}
               />
             ),
           }
@@ -208,7 +176,6 @@ export function DraftPage({ review, flow }: { review: PublishReview; flow: Publi
   // What was changed here among the facts, and no longer follows the repository.
   const pinnedFacts = (
     [
-      ['license', t('marketplace:market.facts.license')],
       ['category', t('marketplace:publishPage.block.category')],
       ['homepage', t('marketplace:market.facts.website')],
     ] as const

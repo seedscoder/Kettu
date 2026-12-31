@@ -1,6 +1,6 @@
 import type { MarkBodyProps } from './index'
 
-// fast-agent mark: https://fast-agent.ai/assets/forward/assets/icon-tile-16.svg (Apache-2.0).
+// fast-agent mark: https://fast-agent.ai/assets/forward/assets/icon-tile-16.svg.
 // Copyright 2025 llmindset.co.uk.
 export const viewBox = '0 0 100 100'
 

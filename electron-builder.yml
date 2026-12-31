@@ -7,10 +7,7 @@ protocols:
 directories:
   buildResources: build
   output: dist
-# Outside app.asar, where the system's app for text files can open it.
 extraResources:
-  - from: out/third-party-notices.txt
-    to: third-party-notices.txt
   # The tray's images, read from the file system by src/main/tray.ts.
   - from: resources/tray
     to: tray
@@ -111,11 +108,7 @@ mac:
       to: PlugIns
       filter:
         - 'KettuDockTile.docktileplugin/**/*'
-  # Chromium's licenses, which the Windows and Linux builds ship beside the app from Electron's own
-  # files but the macOS app bundle leaves out.
   extraResources:
-    - from: node_modules/electron/dist/LICENSES.chromium.html
-      to: LICENSES.chromium.html
     # Loaded by main and the agent host from the real file system (src/main/process-control.ts), and
     # signed with the app as every binary in it is.
     - from: out/process-control
@@ -143,7 +136,6 @@ mac:
     # node-datachannel ships its C++ sources and build files; only its loader runs.
     - '!node_modules/node-datachannel/{src,CMakeLists.txt,*.md,*.config.*,tsconfig.json}{,/**/*}'
     - '!node_modules/node-datachannel/**/*.map'
-    - '!out/third-party-notices.txt'
     # The daemon's build, which ships as a package of its own.
     - '!out/daemon{,/**/*}'
     # Helpers are shipped outside app.asar via extraResources.
@@ -180,7 +172,6 @@ win:
     # node-datachannel ships its C++ sources and build files; only its loader runs.
     - '!node_modules/node-datachannel/{src,CMakeLists.txt,*.md,*.config.*,tsconfig.json}{,/**/*}'
     - '!node_modules/node-datachannel/**/*.map'
-    - '!out/third-party-notices.txt'
     # The daemon's build, which ships as a package of its own.
     - '!out/daemon{,/**/*}'
     # Helpers are shipped outside app.asar via extraResources.
@@ -217,7 +208,6 @@ linux:
     # node-datachannel ships its C++ sources and build files; only its loader runs.
     - '!node_modules/node-datachannel/{src,CMakeLists.txt,*.md,*.config.*,tsconfig.json}{,/**/*}'
     - '!node_modules/node-datachannel/**/*.map'
-    - '!out/third-party-notices.txt'
     # The daemon's build, which ships as a package of its own.
     - '!out/daemon{,/**/*}'
     # Helpers are shipped outside app.asar via extraResources.

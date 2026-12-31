@@ -23,7 +23,6 @@ describe('.kettu/listing.json', () => {
         },
         locales: { 'zh-CN': { name: 'pr-description', description: '按团队的模板写 PR 描述。' } },
         homepage: 'https://example.com/pr',
-        license: 'MIT',
       }),
     )
     expect(read.problems).toEqual([])
@@ -39,7 +38,6 @@ describe('.kettu/listing.json', () => {
       },
       locales: { 'zh-CN': { name: 'pr-description', description: '按团队的模板写 PR 描述。' } },
       homepage: 'https://example.com/pr',
-      license: 'MIT',
     })
   })
 

@@ -1,5 +1,5 @@
 // Role templates for the Kettu Marketplace: pure Tier 1 declarative bundles containing `ROLE.md`
-// (YAML frontmatter + instructions body) plus optional README/LICENSE/.kettu metadata and square icon.
+// (YAML frontmatter + instructions body) plus optional README/.kettu metadata and square icon.
 
 import { parseDocument, visit } from 'yaml'
 import {
@@ -62,7 +62,6 @@ export interface RoleTemplateManifest {
   version?: string
   category?: RoleTemplateCategory
   tags?: string[]
-  license?: string
   locales?: Record<string, { name?: string; description?: string }>
   suggests: MarketRoleSuggests
   skills: string[]
@@ -119,7 +118,6 @@ export type RoleTemplateValidation =
 const ROLE_ICON_RE = /^assets\/icon\.(?:png|webp|jpg)$/
 const KETTU_META_RE =
   /^\.kettu\/(?:listing\.json|icon\.(?:png|webp|jpe?g|svg)|screenshots\/[^/]+)$/i
-const LICENSE_RE = /^licen[sc]e(?:\.(?:txt|md))?$/i
 const AGENT_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/i
 const EFFORT_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/i
 const FRONTMATTER_RE = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)([\s\S]*)$/
@@ -164,7 +162,7 @@ export function parseRoleTemplateFrontmatter(
   return { ok: true, data: (data as Record<string, unknown>) ?? {}, body: match[2] ?? '' }
 }
 
-/** Validates a Role template bundle (`ROLE.md` + optional README/LICENSE/.kettu/icon). */
+/** Validates a Role template bundle (`ROLE.md` + optional README/.kettu/icon). */
 export function validateRoleTemplateFiles(
   files: readonly RoleTemplateFileEntry[],
   options: { expectedVersion?: string; allowPrivateSuggestions?: boolean } = {},
@@ -199,7 +197,7 @@ export function validateRoleTemplateFiles(
 
   for (const [filePath, bytes] of byPath) {
     if (filePath === ROLE_TEMPLATE_MANIFEST) continue
-    if (filePath === LISTING_FILE || isReadmeFile(filePath) || LICENSE_RE.test(filePath)) continue
+    if (filePath === LISTING_FILE || isReadmeFile(filePath)) continue
     if (KETTU_META_RE.test(filePath)) continue
     if (ROLE_ICON_RE.test(filePath)) {
       if (bytes.byteLength === 0 || bytes.byteLength > ROLE_TEMPLATE_LIMITS.iconBytes) {
@@ -213,7 +211,7 @@ export function validateRoleTemplateFiles(
     problems.push({
       path: filePath,
       message:
-        'Role templates may only include ROLE.md, README/LICENSE, .kettu/ metadata, and assets/icon.{png,webp,jpg}.',
+        'Role templates may only include ROLE.md, README, .kettu/ metadata, and assets/icon.{png,webp,jpg}.',
     })
   }
 
@@ -384,7 +382,6 @@ export function validateRoleTemplateFiles(
         .filter((t): t is string => t !== null)
         .slice(0, 12)
     : undefined
-  const license = cleanLine(data.license, 64) ?? undefined
 
   if (problems.length > 0) return { ok: false, problems }
 
@@ -395,7 +392,6 @@ export function validateRoleTemplateFiles(
     ...(version ? { version } : {}),
     ...(category ? { category } : {}),
     ...(tags && tags.length > 0 ? { tags } : {}),
-    ...(license ? { license } : {}),
     ...(Object.keys(locales).length > 0 ? { locales } : {}),
     suggests,
     skills,

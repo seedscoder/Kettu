@@ -2132,7 +2132,6 @@ describe("a plugin's tools, settings and storage", () => {
         author: null,
         homepage: null,
         repository: null,
-        license: null,
         titles: {},
         descriptions: {},
         kettu: null,

@@ -132,8 +132,8 @@ export async function hasSelectedSimctl(env: Env): Promise<boolean> {
 /**
  * `xcrun` when Xcode itself is installed and its first-launch components are ready.
  * Pre-checks the selected `simctl` binary on disk and runs the non-prompting
- * `xcodebuild -checkFirstLaunchStatus` (exits 0 when ready, 69 when components or license
- * acceptance are missing) before invoking `xcrun simctl help`, so probing never triggers
+ * `xcodebuild -checkFirstLaunchStatus` (exits 0 when ready, 69 when setup
+ * is incomplete) before invoking `xcrun simctl help`, so probing never triggers
  * `xcodebuild -runFirstLaunch` or administrator authentication dialogs.
  */
 export async function hasXcode(env: Env, deps: XcodeProbeDeps = {}): Promise<string | null> {

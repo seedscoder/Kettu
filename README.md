@@ -26,7 +26,6 @@
   <a href="https://github.com/KettuAI/Kettu/releases/latest"><img src="https://img.shields.io/github/v/release/KettuAI/Kettu?include_prereleases&label=release&style=flat-square&labelColor=27272a&color=fa5615" alt="Latest release"></a>
   <a href="https://github.com/KettuAI/Kettu/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdownload.kettu.sh%2Fbadges%2Fdownloads.json&label=downloads&style=flat-square&labelColor=27272a&color=52525b" alt="Downloads"></a>
   <a href="#agents"><img src="https://img.shields.io/badge/agents-52-52525b?style=flat-square&labelColor=27272a" alt="52 coding agents"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/KettuAI/Kettu?style=flat-square&labelColor=27272a&color=52525b" alt="License"></a>
   <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX-DO-e5a00d?style=flat-square&labelColor=27272a" alt="LINUX DO"></a>
 </p>
 
@@ -699,6 +698,6 @@ Thank you to everyone helping shape Kettu — whether through merged pull reques
  </picture>
 </a>
 
-## License
+## Brand assets
 
-[AGPL-3.0](./LICENSE) (with the affectUI exception in [LICENSE-EXCEPTION](./LICENSE-EXCEPTION)). The plugin API types and examples in [`packages/plugin-api`](./packages/plugin-api) are licensed under [MIT](./packages/plugin-api/LICENSE). The Kettu name, logo, and brand assets belong to KettuAI and are not covered by the source license.
+The Kettu name, logo, and brand assets belong to KettuAI.

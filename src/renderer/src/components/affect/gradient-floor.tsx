@@ -1,4 +1,3 @@
-// affectUI Pro - licensed under https://www.affectui.com/license, not under this project's open-source license. Don't copy it out of this project.
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";

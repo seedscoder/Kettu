@@ -1,6 +1,6 @@
 // What Muse's chat history means: which events are the user's words, the assistant's answers, its
 // notes on the way and its files, and whether an answer is still being written. The rules follow
-// mused 0.2.2 (MIT, Copyright (c) 2026 yodeput),
+// mused 0.2.2 (Copyright (c) 2026 yodeput),
 // https://github.com/yodeput/mused/blob/v0.2.2/crates/mused-core/src/media.rs
 
 import {

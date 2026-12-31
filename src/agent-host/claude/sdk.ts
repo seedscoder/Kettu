@@ -1,5 +1,5 @@
 // The parts of the Claude Agent SDK that Kettu uses, typed here because the package is never a
-// dependency: its license grants no right to ship it, so Kettu installs it on first use into its
+// dependency. Kettu installs it on first use into its
 // data folder and loads it from there. Only the fields Kettu reads are named; the SDK sends more.
 // It holds types only and imports nothing of Kettu's: the harness checks compile it alone against
 // each new SDK's declarations.

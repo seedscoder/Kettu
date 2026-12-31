@@ -6,7 +6,6 @@ import {
   Alert02Icon,
   File01Icon,
   FolderAddIcon,
-  LicenseIcon,
   Shield01Icon,
   Tag01Icon,
 } from '@hugeicons/core-free-icons'
@@ -284,11 +283,6 @@ function LocalSkillPreviewBody({
               {preview.displayName && !preview.needsName && (
                 <TrayLine icon={Tag01Icon} title={t('skill.side.agentsCallIt')}>
                   <code>{preview.name}</code>
-                </TrayLine>
-              )}
-              {preview.license && (
-                <TrayLine icon={LicenseIcon} title={t('market.facts.license')}>
-                  <span>{preview.license}</span>
                 </TrayLine>
               )}
               {preview.allowedTools.length > 0 && <ToolsLine tools={preview.allowedTools} />}

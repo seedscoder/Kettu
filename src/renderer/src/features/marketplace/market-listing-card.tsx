@@ -23,7 +23,7 @@ import { ItemNotice } from './item-frame'
 import { listingLinks } from './item-page-facts'
 import { NeedsKettuNotice, PreviewButton, UpdateKettu } from './listed-parts'
 import type { ListedPageProps } from './listed-page'
-import { installsFact, licenseFact, linkFact, versionFact } from './market-facts'
+import { installsFact, linkFact, versionFact } from './market-facts'
 import { ItemButton, ItemPage, MoreMenu } from './market-item'
 import { ReadmeShelf, ShotsShelf } from './market-item-parts'
 import { MarketButton, MarketStatus, Shelf, Tray, TrayLine } from './market-ui'
@@ -138,7 +138,6 @@ export function ListedCardPage({
           installsFact(t, listing.visibility === 'private' ? null : listing.installs),
           { label: t('market.facts.worksWith'), value: t('market.facts.allAgents') },
           versionFact(t, card?.version ?? listing.version),
-          licenseFact(t, listing.license),
           linkFact(t, listingLinks(listing)),
         ]}
         notice={

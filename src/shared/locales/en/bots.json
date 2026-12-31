@@ -2204,7 +2204,7 @@
       "identityNote": "To tell your accounts apart; you can change them later",
       "color": "Color",
       "program": "Connector",
-      "programNote": "mused {{version}}, open source (MIT)",
+      "programNote": "mused {{version}}, open source",
       "programReady": "Installed",
       "programLater": "Downloads at sign-in, 4 MB",
       "programNone": "Not for this computer",
@@ -2370,7 +2370,7 @@
         "dots": "The ChatGPT sign-in of Codex"
       },
       "throughNote": {
-        "muse": "Open source (MIT), runs on {{host}}, updated with Kettu",
+        "muse": "Open source, runs on {{host}}, updated with Kettu",
         "cue": "With the key you made, kept in the keychain of {{host}}",
         "dots": "An experiment, which a change at OpenAI may break"
       },

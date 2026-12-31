@@ -23,7 +23,6 @@
   },
   "include": [
     "electron.vite.config.ts",
-    "tools/build/third-party-notices.ts",
     "vitest.config.mts",
     "vite.daemon.config.mts",
     "vite.web.config.mts",

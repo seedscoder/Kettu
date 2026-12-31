@@ -4,7 +4,7 @@ export type FlowChange = 'pause' | 'resume' | null
 
 /**
  * Counts characters a window's port has received but not yet acknowledged, per port, as VS Code's
- * pty host does (MIT). The pty pauses when any port falls more than the high watermark behind and
+ * pty host does. The pty pauses when any port falls more than the high watermark behind and
  * resumes once every port is back under the low one, so output never outruns what the slowest
  * screen draws. A port that goes away no longer holds the pty back.
  */

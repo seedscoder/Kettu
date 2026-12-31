@@ -2,7 +2,7 @@
 // the fields Kettu reads or sends are typed; the server sends many more, which nothing here reads,
 // so a newer Codex that adds fields keeps working.
 // Adapted from the TypeScript types `codex app-server generate-ts` writes for Codex 0.166.0
-// (Apache-2.0, Copyright OpenAI):
+// (Copyright OpenAI):
 // https://github.com/openai/codex/tree/rust-v0.166.0/codex-rs/app-server-protocol
 
 import type { GatewayRow } from '../agent-gateway/listing'

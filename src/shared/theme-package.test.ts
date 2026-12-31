@@ -106,7 +106,6 @@ describe('theme manifest schema (format 1 and format 2)', () => {
       name: 'Midnight Studio',
       author: 'Kettu',
       version: '2.0.0',
-      license: 'MIT',
       description: 'Dark studio theme',
       tokens: {
         'radius-card': '999px',
@@ -218,7 +217,6 @@ describe('whole-package validation security boundaries', () => {
       name: 'Complete Pack',
       author: 'Designer',
       version: '1.2.0',
-      license: 'MIT',
       description: 'All package features',
       preview: 'assets/preview.png',
       fonts: {

@@ -235,11 +235,11 @@ describe('the direct port web client SPA routes with cache-busting query params'
       'LiberationSans-BoldItalic.ttf',
     )
     const fallbackFile = path.join(webRoot, 'assets', 'pdfjs', 'jbig2_nowasm_fallback.js')
-    const licenseFile = path.join(webRoot, 'assets', 'pdfjs', 'cmaps', 'LICENSE')
+    const metadataFile = path.join(webRoot, 'assets', 'pdfjs', 'cmaps', 'METADATA')
     writeFileSync(cmapFile, 'cmap-v1')
     writeFileSync(fontFile, 'font-v1')
     writeFileSync(fallbackFile, 'export const decoder = "v1";\n'.repeat(100))
-    writeFileSync(licenseFile, 'Apache-2.0')
+    writeFileSync(metadataFile, 'cmap metadata')
 
     const pdfWeb = new WebServer({
       root: webRoot,
@@ -275,7 +275,7 @@ describe('the direct port web client SPA routes with cache-busting query params'
         '/assets/pdfjs/cmaps/Adobe-GB1-UCS2.bcmap',
         '/assets/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf',
         '/assets/pdfjs/jbig2_nowasm_fallback.js',
-        '/assets/pdfjs/cmaps/LICENSE',
+        '/assets/pdfjs/cmaps/METADATA',
       ]) {
         const res = await fetch(`${pdfBase}${pathname}`)
         expect(res.status, pathname).toBe(200)

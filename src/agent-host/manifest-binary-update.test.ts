@@ -137,7 +137,7 @@ describe('installManifestBinary', () => {
         content: '#!/bin/sh\necho nested-v2\n',
         mode: 0o755,
       },
-      { name: 'antigravity-1.2.3/LICENSE', content: 'ignored', mode: 0o644 },
+      { name: 'antigravity-1.2.3/README', content: 'ignored', mode: 0o644 },
     ])
     const nestedFixture = makeFixture(nestedPayload)
     await installManifestBinary({

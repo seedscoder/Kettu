@@ -2334,8 +2334,7 @@
         "examples": "examples must map language tags to at most 6 one-line requests each, each at most 120 characters wide (a CJK character counts as two).",
         "locales": "{{field}} must map language tags to objects with a name and a description.",
         "localeTag": "{{field}} isn’t a BCP 47 language tag, such as en or zh-CN.",
-        "homepage": "homepage must be an https address.",
-        "license": "license must be an SPDX identifier, such as MIT."
+        "homepage": "homepage must be an https address."
       },
       "english": {
         "name": "It has no English name. English is what every other language falls back to: write it under locales.en in .kettu/listing.json.",

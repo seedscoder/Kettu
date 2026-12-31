@@ -1,5 +1,4 @@
-// The words of publishing: names in a sentence, what a reason comes down to, and how a license or a
-// category is called.
+// Names, reasons and categories on the publish page.
 
 import { currentLocale } from '@renderer/lib/i18n'
 import { useTranslation } from 'react-i18next'
@@ -56,15 +55,4 @@ export function splitFront(text: string): { front: string[]; body: string } {
 export function useCategoryName(): (slug: string) => string {
   const { t } = useTranslation('marketplace')
   return (slug) => t(`skills.categories.${slug}`, { defaultValue: slug })
-}
-
-/** The licenses most things use, by the names people know them under. */
-export const LICENSES: readonly { id: string; name: string }[] = [
-  { id: 'MIT', name: 'MIT' },
-  { id: 'Apache-2.0', name: 'Apache-2.0' },
-  { id: 'CC-BY-4.0', name: 'CC BY 4.0' },
-]
-
-export function licenseName(id: string): string {
-  return LICENSES.find((each) => each.id === id)?.name ?? id
 }

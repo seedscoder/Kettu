@@ -35,7 +35,6 @@ const listing: MineListing = {
   categories: ['coding'],
   examples: [],
   homepage: null,
-  license: null,
   visibility: 'public',
   official: false,
   current: '1.0.0',

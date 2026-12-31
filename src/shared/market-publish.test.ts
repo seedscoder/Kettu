@@ -193,7 +193,6 @@ describe('what a listing does not have yet', () => {
     visibility: null,
     examples: null,
     homepage: null,
-    license: null,
     updatedAt: 1,
   }
   const draft: PublishDraft = {
@@ -248,7 +247,7 @@ describe('what a listing does not have yet', () => {
     expect(isSpentDraft({ ...draft, edits: { ...edits, notes: 'New' } }, mine([]))).toBe(false)
     expect(isSpentDraft({ ...draft, edits: { ...edits, unsaved: {} } }, mine([]))).toBe(true)
     expect(
-      isSpentDraft({ ...draft, edits: { ...edits, unsaved: { license: null } } }, mine([])),
+      isSpentDraft({ ...draft, edits: { ...edits, unsaved: { homepage: null } } }, mine([])),
     ).toBe(false)
   })
 
@@ -263,7 +262,7 @@ describe('what a listing does not have yet', () => {
     expect(
       parseDraftEdits({
         ...edits,
-        unsaved: { name: 1, license: 'not a license!', readmes: { '../x': 'R' } },
+        unsaved: { name: 1, homepage: 'bad link', readmes: { '../x': 'R' } },
       })?.unsaved,
     ).toEqual({})
     expect(parseDraftEdits(edits)).toEqual(edits)

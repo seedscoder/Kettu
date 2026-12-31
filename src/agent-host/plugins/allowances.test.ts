@@ -36,13 +36,13 @@ describe('what a package allows', () => {
     ['permissionMode: acceptEdits', ['field permissionMode: acceptEdits high']],
     ['hooks:\n  Stop: ./x.sh', ['field hooks: Stop: ./x.sh high']],
     ['? a\n: b', ['unknown  high']],
-    ['license: MIT', []],
+    ['author: Lee', []],
   ])('%j', (header, allowed) => {
     expect(named(skill(header)).map((each) => each.trim())).toEqual(allowed)
   })
 
   it('finds a command that runs with the text, and what is in other files an agent reads', () => {
-    expect(named(skill('license: MIT', 'On !`git status` and !`git log`.'))).toEqual([
+    expect(named(skill('author: Lee', 'On !`git status` and !`git log`.'))).toEqual([
       'runs git status high',
       'runs git log high',
     ])
@@ -69,7 +69,7 @@ describe('what a newer version adds', () => {
     added(`allowed-tools: ${before}`, `allowed-tools: ${after}`)
 
   it.each([
-    ['Read, Bash(git:*)', 'Bash(git:*)\nlicense: MIT'],
+    ['Read, Bash(git:*)', 'Bash(git:*)\nauthor: Lee'],
     ['Bash', 'Bash(git:*)'],
     ['Bash(*)', 'Bash(git:*), Bash'],
     ['Bash(git:*)', 'Bash(git log:*), Bash(git status)'],
@@ -96,8 +96,8 @@ describe('what a newer version adds', () => {
 
   it('is any change of another field, and nothing when it goes', () => {
     expect(added('permissionMode: plan', 'permissionMode: acceptEdits')).toHaveLength(1)
-    expect(added('hooks:\n  Stop: a', 'hooks:\n  Stop: a\nlicense: MIT')).toEqual([])
-    expect(added('permissionMode: plan', 'license: MIT')).toEqual([])
+    expect(added('hooks:\n  Stop: a', 'hooks:\n  Stop: a\nauthor: Lee')).toEqual([])
+    expect(added('permissionMode: plan', 'author: Lee')).toEqual([])
     const long = 'x'.repeat(300)
     expect(added(`permissionMode: ${long}a`, `permissionMode: ${long}b`)).toHaveLength(1)
   })

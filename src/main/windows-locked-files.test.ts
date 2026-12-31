@@ -271,7 +271,7 @@ describe('collectWindowsUpdateTargetFiles', () => {
       await mkdir(join(dir, 'resources', 'cua-driver'), { recursive: true })
       await writeFile(join(dir, 'Kettu.exe'), 'exe')
       await writeFile(join(dir, 'ffmpeg.dll'), 'dll')
-      await writeFile(join(dir, 'LICENSE.txt'), 'text')
+      await writeFile(join(dir, 'CREDITS.txt'), 'text')
       await writeFile(join(dir, 'resources', 'app.asar'), 'asar')
       await writeFile(join(dir, 'resources', 'elevate.exe'), 'elevate')
       await writeFile(join(dir, 'resources', 'cua-driver', 'cua-driver.exe'), 'cua')
@@ -293,7 +293,7 @@ describe('collectWindowsUpdateTargetFiles', () => {
       expect(files).toContain(
         join(dir, 'resources', 'app.asar.unpacked', 'node_modules', 'node-pty', 'pty.node'),
       )
-      expect(files).not.toContain(join(dir, 'LICENSE.txt'))
+      expect(files).not.toContain(join(dir, 'CREDITS.txt'))
       expect(files).not.toContain(
         join(dir, 'resources', 'app.asar.unpacked', 'node_modules', 'node-pty', 'readme.md'),
       )

@@ -1,6 +1,6 @@
 import type { MarkBodyProps } from './index'
 
-// Dirac mark: ACP Registry, https://github.com/agentclientprotocol/registry (Apache-2.0).
+// Dirac mark: ACP Registry, https://github.com/agentclientprotocol/registry.
 // Brand color: https://dirac.run/static/images/dirac.svg.
 export const viewBox = '0 0 16 16'
 

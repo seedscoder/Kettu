@@ -109,7 +109,6 @@ function makePlugin(overrides: Partial<InstalledKettuPlugin> = {}): InstalledKet
       author: 'Kettu',
       homepage: null,
       repository: null,
-      license: null,
       titles: {},
       descriptions: {},
       kettu: null,
